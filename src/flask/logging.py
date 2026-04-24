@@ -71,7 +71,7 @@ def create_logger(app: App) -> logging.Logger:
     logger = logging.getLogger(app.name)
 
     if app.debug and not logger.level:
-        logger.setLevel(logging.DEBUG)
+        logger.setLevel(logging.INFO)
 
     if not has_level_handler(logger):
         logger.addHandler(default_handler)
