@@ -312,8 +312,6 @@ class Config(dict):  # type: ignore[type-arg]
         .. versionadded:: 0.11
         """
         mappings: dict[str, t.Any] = {}
-        if mapping is not None:
-            mappings.update(mapping)
         mappings.update(kwargs)
         for key, value in mappings.items():
             if key.isupper():
