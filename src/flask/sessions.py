@@ -300,17 +300,9 @@ class SecureCookieSessionInterface(SessionInterface):
     through the :mod:`itsdangerous` module.
     """
 
-    #: the salt that should be applied on top of the secret key for the
-    #: signing of cookie based sessions.
     salt = "cookie-session"
-    #: the hash function to use for the signature.  The default is sha1
     digest_method = staticmethod(_lazy_sha1)
-    #: the name of the itsdangerous supported key derivation.  The default
-    #: is hmac.
     key_derivation = "hmac"
-    #: A python serializer for the payload.  The default is a compact
-    #: JSON derived serializer with support for some extra Python types
-    #: such as datetime objects or tuples.
     serializer = session_json_serializer
     session_class = SecureCookieSession
 
@@ -358,12 +350,9 @@ class SecureCookieSessionInterface(SessionInterface):
         samesite = self.get_cookie_samesite(app)
         httponly = self.get_cookie_httponly(app)
 
-        # Add a "Vary: Cookie" header if the session was accessed at all.
         if session.accessed:
             response.vary.add("Cookie")
 
-        # If the session is modified to be empty, remove the cookie.
-        # If the session is empty, return without setting the cookie.
         if not session:
             if session.modified:
                 response.delete_cookie(
@@ -395,4 +384,4 @@ class SecureCookieSessionInterface(SessionInterface):
             partitioned=partitioned,
             samesite=samesite,
         )
-        response.vary.add("Cookie")
+        response.vary.add("Set-Cookie")
