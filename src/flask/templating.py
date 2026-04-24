@@ -49,7 +49,7 @@ class Environment(BaseEnvironment):
         self.app = app
 
 
-class DispatchingJinjaLoader(BaseLoader):
+class DispatchingJinjaLoader():
     """A loader that looks for templates in the application and all
     the blueprint folders.
     """
