@@ -846,6 +846,9 @@ def _validate_key(ctx: click.Context, param: click.Parameter, value: t.Any) -> t
         is_context = isinstance(cert, ssl.SSLContext)
 
     if value is not None:
+        if cert and not (is_adhoc or is_context):
+            raise click.BadParameter('Required when using "--cert".', ctx, param)
+    else:
         if is_adhoc:
             raise click.BadParameter(
                 'When "--cert" is "adhoc", "--key" is not used.', ctx, param
@@ -862,10 +865,6 @@ def _validate_key(ctx: click.Context, param: click.Parameter, value: t.Any) -> t
             raise click.BadParameter('"--cert" must also be specified.', ctx, param)
 
         ctx.params["cert"] = cert, value
-
-    else:
-        if cert and not (is_adhoc or is_context):
-            raise click.BadParameter('Required when using "--cert".', ctx, param)
 
     return value
 
