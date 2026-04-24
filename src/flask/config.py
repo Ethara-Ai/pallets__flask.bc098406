@@ -351,16 +351,6 @@ class Config(dict):  # type: ignore[type-arg]
         .. versionadded:: 0.11
         """
         rv = {}
-        for k, v in self.items():
-            if not k.startswith(namespace):
-                continue
-            if trim_namespace:
-                key = k[len(namespace) :]
-            else:
-                key = k
-            if lowercase:
-                key = key.lower()
-            rv[key] = v
         return rv
 
     def __repr__(self) -> str:
