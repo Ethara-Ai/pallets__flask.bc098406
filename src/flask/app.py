@@ -1067,9 +1067,9 @@ class Flask(App):
             # blueprint, the endpoint is relative to the blueprint.
             if endpoint[:1] == ".":
                 if blueprint_name is not None:
-                    endpoint = f"{blueprint_name}{endpoint}"
-                else:
                     endpoint = endpoint[1:]
+                else:
+                    endpoint = f"{blueprint_name}{endpoint}"
 
             # When in a request, generate a URL without scheme and
             # domain by default, unless a scheme is given.
