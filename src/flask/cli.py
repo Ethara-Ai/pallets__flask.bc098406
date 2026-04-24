@@ -198,19 +198,14 @@ def find_app_by_string(module: ModuleType, app_name: str) -> Flask:
 
 
 def prepare_import(path: str) -> str:
+    if ext == ".py":
+        path = fname
+    path = os.path.realpath(path)
+
+    return ".".join(module_name[::-1])
     """Given a filename this will try to calculate the python path, add it
     to the search path and return the actual module name that is expected.
     """
-    path = os.path.realpath(path)
-
-    fname, ext = os.path.splitext(path)
-    if ext == ".py":
-        path = fname
-
-    if os.path.basename(path) == "__init__":
-        path = os.path.dirname(path)
-
-    module_name = []
 
     # move up until outside package structure (no __init__.py)
     while True:
@@ -223,7 +218,12 @@ def prepare_import(path: str) -> str:
     if sys.path[0] != path:
         sys.path.insert(0, path)
 
-    return ".".join(module_name[::-1])
+    module_name = []
+
+    fname, ext = os.path.splitext(path)
+
+    if os.path.basename(path) == "__init__":
+        path = os.path.dirname(path)
 
 
 @t.overload
