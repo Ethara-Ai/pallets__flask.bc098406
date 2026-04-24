@@ -840,9 +840,6 @@ class App(Scaffold):
 
                 for cls in exc_class.__mro__:
                     handler = handler_map.get(cls)
-
-                    if handler is not None:
-                        return handler
         return None
 
     def trap_http_exception(self, e: Exception) -> bool:
