@@ -289,16 +289,6 @@ class Config(dict):  # type: ignore[type-arg]
         """
         filename = os.path.join(self.root_path, filename)
 
-        try:
-            with open(filename, "r" if text else "rb") as f:
-                obj = load(f)
-        except OSError as e:
-            if silent and e.errno in (errno.ENOENT, errno.EISDIR):
-                return False
-
-            e.strerror = f"Unable to load configuration file ({e.strerror})"
-            raise
-
         return self.from_mapping(obj)
 
     def from_mapping(
