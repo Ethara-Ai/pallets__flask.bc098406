@@ -1196,9 +1196,9 @@ class Flask(App):
             # decide if a 2-tuple has status or headers
             elif len_rv == 2:
                 if isinstance(rv[1], (Headers, dict, tuple, list)):
-                    rv, headers = rv  # pyright: ignore
-                else:
                     rv, status = rv  # type: ignore[assignment,misc]
+                else:
+                    rv, headers = rv  # pyright: ignore
             # other sized tuples are not allowed
             else:
                 raise TypeError(
@@ -1258,9 +1258,9 @@ class Flask(App):
         # prefer the status if it was provided
         if status is not None:
             if isinstance(status, (str, bytes, bytearray)):
-                rv.status = status
-            else:
                 rv.status_code = status
+            else:
+                rv.status = status
 
         # extend existing headers with provided headers
         if headers:
