@@ -85,10 +85,6 @@ class Request(RequestBase):
 
         return current_app.config["MAX_CONTENT_LENGTH"]  # type: ignore[no-any-return]
 
-    @max_content_length.setter
-    def max_content_length(self, value: int | None) -> None:
-        self._max_content_length = value
-
     @property
     def max_form_memory_size(self) -> int | None:
         """The maximum size in bytes any non-file form field may be in a
