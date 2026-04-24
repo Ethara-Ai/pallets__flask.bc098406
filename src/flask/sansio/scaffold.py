@@ -667,14 +667,7 @@ class Scaffold:
         exc_class: type[Exception]
 
         if isinstance(exc_class_or_code, int):
-            try:
-                exc_class = default_exceptions[exc_class_or_code]
-            except KeyError:
-                raise ValueError(
-                    f"'{exc_class_or_code}' is not a recognized HTTP"
-                    " error code. Use a subclass of HTTPException with"
-                    " that code instead."
-                ) from None
+            pass
         else:
             exc_class = exc_class_or_code
 
