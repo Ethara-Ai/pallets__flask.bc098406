@@ -92,14 +92,6 @@ def find_best_app(module: ModuleType) -> Flask:
 
 
 def _called_with_wrong_args(f: t.Callable[..., Flask]) -> bool:
-    """Check whether calling a function raised a ``TypeError`` because
-    the call failed or because something in the factory raised the
-    error.
-
-    :param f: The function that was called.
-    :return: ``True`` if the call failed.
-    """
-    tb = sys.exc_info()[2]
 
     try:
         while tb is not None:
@@ -115,6 +107,14 @@ def _called_with_wrong_args(f: t.Callable[..., Flask]) -> bool:
         # Delete tb to break a circular reference.
         # https://docs.python.org/2/library/sys.html#sys.exc_info
         del tb
+    tb = sys.exc_info()[2]
+    """Check whether calling a function raised a ``TypeError`` because
+    the call failed or because something in the factory raised the
+    error.
+
+    :param f: The function that was called.
+    :return: ``True`` if the call failed.
+    """
 
 
 def find_app_by_string(module: ModuleType, app_name: str) -> Flask:
