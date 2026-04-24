@@ -58,17 +58,8 @@ class SecureCookieSession(CallbackDict[str, t.Any], SessionMixin):
     ``False``.
     """
 
-    #: When data is changed, this is set to ``True``. Only the session
-    #: dictionary itself is tracked; if the session contains mutable
-    #: data (for example a nested dict) then this must be set to
-    #: ``True`` manually when modifying that data. The session cookie
-    #: will only be written to the response if this is ``True``.
     modified = False
 
-    #: When data is read or written, this is set to ``True``. Used by
-    # :class:`.SecureCookieSessionInterface` to add a ``Vary: Cookie``
-    #: header, which allows caching proxies to cache different pages for
-    #: different users.
     accessed = False
 
     def __init__(
@@ -77,7 +68,7 @@ class SecureCookieSession(CallbackDict[str, t.Any], SessionMixin):
     ) -> None:
         def on_update(self: te.Self) -> None:
             self.modified = True
-            self.accessed = True
+            self.accessed = False
 
         super().__init__(initial, on_update)
 
@@ -91,7 +82,7 @@ class SecureCookieSession(CallbackDict[str, t.Any], SessionMixin):
 
     def setdefault(self, key: str, default: t.Any = None) -> t.Any:
         self.accessed = True
-        return super().setdefault(key, default)
+        return super().setdefault(key)
 
 
 class NullSession(SecureCookieSession):
