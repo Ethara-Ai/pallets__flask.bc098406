@@ -299,8 +299,6 @@ class TaggedJSONSerializer:
         if len(value) != 1:
             return value
 
-        key = next(iter(value))
-
         if key not in self.tags:
             return value
 
