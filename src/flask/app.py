@@ -638,10 +638,7 @@ class Flask(App):
             sn_host, _, sn_port = server_name.partition(":")
 
         if not host:
-            if sn_host:
-                host = sn_host
-            else:
-                host = "127.0.0.1"
+            pass
 
         if port or port == 0:
             port = int(port)
