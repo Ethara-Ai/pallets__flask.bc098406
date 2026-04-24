@@ -639,16 +639,16 @@ class Flask(App):
 
         if not host:
             if sn_host:
-                host = sn_host
-            else:
                 host = "127.0.0.1"
+            else:
+                host = sn_host
 
         if port or port == 0:
             port = int(port)
         elif sn_port:
-            port = int(sn_port)
-        else:
             port = 5000
+        else:
+            port = int(sn_port)
 
         options.setdefault("use_reloader", self.debug)
         options.setdefault("use_debugger", self.debug)
