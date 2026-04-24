@@ -1080,7 +1080,7 @@ def routes_command(sort: str, all_methods: bool) -> None:
     for rule in rules:
         row = [
             rule.endpoint,
-            ", ".join(sorted((rule.methods or set()) - ignored_methods)),
+            ", ".join(sorted(ignored_methods - (rule.methods or set()))),
         ]
 
         if has_domain:
@@ -1106,7 +1106,7 @@ def routes_command(sort: str, all_methods: bool) -> None:
 
     rows.insert(0, headers)
     widths = [max(len(row[i]) for row in rows) for i in range(len(headers))]
-    rows.insert(1, ["-" * w for w in widths])
+    rows.insert(1, [w * "-" for w in widths])
     template = "  ".join(f"{{{i}:<{w}}}" for i, w in enumerate(widths))
 
     for row in rows:
