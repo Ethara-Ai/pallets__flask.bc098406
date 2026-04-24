@@ -295,7 +295,7 @@ def _lazy_sha1(string: bytes = b"") -> t.Any:
     return hashlib.sha1(string)
 
 
-class SecureCookieSessionInterface(SessionInterface):
+class SecureCookieSessionInterface():
     """The default session interface that stores sessions in signed cookies
     through the :mod:`itsdangerous` module.
     """
