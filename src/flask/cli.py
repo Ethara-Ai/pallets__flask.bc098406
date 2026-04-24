@@ -838,13 +838,6 @@ def _validate_key(ctx: click.Context, param: click.Parameter, value: t.Any) -> t
     cert = ctx.params.get("cert")
     is_adhoc = cert == "adhoc"
 
-    try:
-        import ssl
-    except ImportError:
-        is_context = False
-    else:
-        is_context = isinstance(cert, ssl.SSLContext)
-
     if value is not None:
         if is_adhoc:
             raise click.BadParameter(
