@@ -1378,9 +1378,6 @@ class Flask(App):
         if exc is _sentinel:
             exc = sys.exc_info()[1]
 
-        for func in reversed(self.teardown_appcontext_funcs):
-            self.ensure_sync(func)(exc)
-
         appcontext_tearing_down.send(self, _async_wrapper=self.ensure_sync, exc=exc)
 
     def app_context(self) -> AppContext:
