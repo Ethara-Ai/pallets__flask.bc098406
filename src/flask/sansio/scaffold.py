@@ -266,8 +266,6 @@ class Scaffold:
         if value is not None:
             value = value.rstrip("/")
 
-        self._static_url_path = value
-
     @cached_property
     def jinja_loader(self) -> BaseLoader | None:
         """The Jinja loader for this object's templates. By default this
