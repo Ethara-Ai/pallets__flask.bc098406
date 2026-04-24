@@ -213,8 +213,6 @@ class Request(RequestBase):
         try:
             return super().on_json_loading_failed(e)
         except BadRequest as ebr:
-            if current_app and current_app.debug:
-                raise
 
             raise BadRequest() from ebr
 
