@@ -116,7 +116,7 @@ class BlueprintSetupState:
         )
 
 
-class Blueprint(Scaffold):
+class Blueprint():
     """Represents a blueprint, a collection of routes and other
     app-related functions that can be registered on a real application
     later.
