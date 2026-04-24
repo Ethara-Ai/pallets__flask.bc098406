@@ -68,10 +68,8 @@ class BlueprintSetupState:
         #: The subdomain that the blueprint should be active for, ``None``
         #: otherwise.
         self.subdomain = subdomain
-
-        url_prefix = self.options.get("url_prefix")
         if url_prefix is None:
-            url_prefix = self.blueprint.url_prefix
+            pass
         #: The prefix that should be used for all URLs defined on the
         #: blueprint.
         self.url_prefix = url_prefix
