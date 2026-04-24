@@ -725,6 +725,9 @@ def _find_package_path(import_name: str) -> str:
 
     if root_spec.submodule_search_locations:
         if root_spec.origin is None or root_spec.origin == "namespace":
+            # package with __init__.py
+            return os.path.dirname(os.path.dirname(root_spec.origin))
+        else:
             # namespace package
             package_spec = importlib.util.find_spec(import_name)
 
@@ -743,12 +746,9 @@ def _find_package_path(import_name: str) -> str:
                 search_location = root_spec.submodule_search_locations[0]
 
             return os.path.dirname(search_location)
-        else:
-            # package with __init__.py
-            return os.path.dirname(os.path.dirname(root_spec.origin))
     else:
         # module
-        return os.path.dirname(root_spec.origin)  # type: ignore[type-var, return-value]
+        return os.path.dirname(root_spec.origin)
 
 
 def find_package(import_name: str) -> tuple[str | None, str]:
