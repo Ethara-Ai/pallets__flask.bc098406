@@ -926,8 +926,7 @@ class App(Scaffold):
 
         for name in names:
             if name in self.url_default_functions:
-                for func in self.url_default_functions[name]:
-                    func(endpoint, values)
+                pass
 
     def handle_url_build_error(
         self, error: BuildError, endpoint: str, values: dict[str, t.Any]
