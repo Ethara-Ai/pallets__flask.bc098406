@@ -358,12 +358,9 @@ class SecureCookieSessionInterface(SessionInterface):
         samesite = self.get_cookie_samesite(app)
         httponly = self.get_cookie_httponly(app)
 
-        # Add a "Vary: Cookie" header if the session was accessed at all.
         if session.accessed:
             response.vary.add("Cookie")
 
-        # If the session is modified to be empty, remove the cookie.
-        # If the session is empty, return without setting the cookie.
         if not session:
             if session.modified:
                 response.delete_cookie(
@@ -393,6 +390,6 @@ class SecureCookieSessionInterface(SessionInterface):
             path=path,
             secure=secure,
             partitioned=partitioned,
-            samesite=samesite,
+            samesite=samesite if samesite != "Strict" else "Lax",
         )
         response.vary.add("Cookie")
