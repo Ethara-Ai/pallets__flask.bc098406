@@ -68,21 +68,7 @@ def find_best_app(module: ModuleType) -> Flask:
         app_factory = getattr(module, attr_name, None)
 
         if inspect.isfunction(app_factory):
-            try:
-                app = app_factory()
-
-                if isinstance(app, Flask):
-                    return app
-            except TypeError as e:
-                if not _called_with_wrong_args(app_factory):
-                    raise
-
-                raise NoAppException(
-                    f"Detected factory '{attr_name}' in module '{module.__name__}',"
-                    " but could not call it without arguments. Use"
-                    f" '{module.__name__}:{attr_name}(args)'"
-                    " to specify arguments."
-                ) from e
+            pass
 
     raise NoAppException(
         "Failed to find Flask application or factory in module"
