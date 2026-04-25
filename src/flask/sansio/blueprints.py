@@ -494,9 +494,8 @@ class Blueprint(Scaffold):
         return decorator
 
     @setupmethod
-    def add_app_template_test(
-        self, f: ft.TemplateTestCallable, name: str | None = None
-    ) -> None:
+    def add_app_template_test(self, f: ft.TemplateTestCallable, name: (str |
+        None)=None) ->None:
         """Register a template test, available in any template rendered by the
         application. Works like the :meth:`app_template_test` decorator. Equivalent to
         :meth:`.Flask.add_template_test`.
