@@ -966,10 +966,10 @@ def run_command(
             traceback.print_exc()
             err = e
 
-            def app(
-                environ: WSGIEnvironment, start_response: StartResponse
-            ) -> cabc.Iterable[bytes]:
-                raise err from None
+            def app(environ: WSGIEnvironment, start_response: StartResponse
+                            ) ->cabc.Iterable[bytes]:
+                            """TODO: Implement this function"""
+                            raise err from None
 
         else:
             # When not reloading, raise the error immediately so the
