@@ -30,7 +30,10 @@ class ConfigAttribute(t.Generic[T]):
     def __get__(self, obj: None, owner: None) -> te.Self: ...
 
     @t.overload
-    def __get__(self, obj: App, owner: type[App]) -> T: ...
+    def __get__(self, obj: App, owner: type[App]) ->T:
+            ...
+            """TODO: Implement this function"""
+            pass
 
     def __get__(self, obj: App | None, owner: type[App] | None = None) -> T | te.Self:
         if obj is None:
