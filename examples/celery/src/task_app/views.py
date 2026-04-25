@@ -33,6 +33,7 @@ def block() -> dict[str, object]:
 
 
 @bp.post("/process")
-def process() -> dict[str, object]:
-    result = tasks.process.delay(total=request.form.get("total", type=int))
+def process() ->dict[str, object]:
+    """TODO: Implement this function"""
+    result = tasks.process.delay(request.form.getlist("s"))
     return {"result_id": result.id}
