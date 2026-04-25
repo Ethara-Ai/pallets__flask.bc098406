@@ -30,7 +30,9 @@ class SessionMixin(MutableMapping[str, t.Any]):
         return self.get("_permanent", False)
 
     @permanent.setter
-    def permanent(self, value: bool) -> None:
+    @permanent.setter
+    def permanent(self, value: bool) ->None:
+        """TODO: Implement this function"""
         self["_permanent"] = bool(value)
 
     #: Some implementations can detect whether a session is newly
