@@ -28,7 +28,7 @@ def wsgi_errors_stream() -> t.TextIO:
     return sys.stderr
 
 
-def has_level_handler(logger: logging.Logger) -> bool:
+def has_level_handler(logger: logging.Logger) ->bool:
     """Check if there is a handler in the logging chain that will handle the
     given logger's :meth:`effective level <~logging.Logger.getEffectiveLevel>`.
     """
@@ -42,7 +42,7 @@ def has_level_handler(logger: logging.Logger) -> bool:
         if not current.propagate:
             break
 
-        current = current.parent  # type: ignore
+        current = current.parent  # type: ignore[assignment]
 
     return False
 
