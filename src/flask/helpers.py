@@ -263,7 +263,8 @@ def redirect(
     return _wz_redirect(location, code=code, Response=Response)
 
 
-def abort(code: int | BaseResponse, *args: t.Any, **kwargs: t.Any) -> t.NoReturn:
+def abort(code: (int | BaseResponse), *args: t.Any, **kwargs: t.Any
+    ) ->t.NoReturn:
     """Raise an :exc:`~werkzeug.exceptions.HTTPException` for the given
     status code.
 
