@@ -86,23 +86,23 @@ class JSONProvider:
 
         return args or kwargs
 
-    def response(self, *args: t.Any, **kwargs: t.Any) -> Response:
-        """Serialize the given arguments as JSON, and return a
-        :class:`~flask.Response` object with the ``application/json``
-        mimetype.
+    def response(self, *args: t.Any, **kwargs: t.Any) ->Response:
+            """Serialize the given arguments as JSON, and return a
+            :class:`~flask.Response` object with the ``application/json``
+            mimetype.
 
-        The :func:`~flask.json.jsonify` function calls this method for
-        the current application.
+            The :func:`~flask.json.jsonify` function calls this method for
+            the current application.
 
-        Either positional or keyword arguments can be given, not both.
-        If no arguments are given, ``None`` is serialized.
+            Either positional or keyword arguments can be given, not both.
+            If no arguments are given, ``None`` is serialized.
 
-        :param args: A single value to serialize, or multiple values to
-            treat as a list to serialize.
-        :param kwargs: Treat as a dict to serialize.
-        """
-        obj = self._prepare_response_obj(args, kwargs)
-        return self._app.response_class(self.dumps(obj), mimetype="application/json")
+            :param args: A single value to serialize, or multiple values to
+                treat as a list to serialize.
+            :param kwargs: Treat as a dict to serialize.
+            """
+            obj = self._prepare_response_obj(args, kwargs)
+            return self._app.response_class(self.dumps(obj), mimetype="application/json")
 
 
 def _default(o: t.Any) -> t.Any:
