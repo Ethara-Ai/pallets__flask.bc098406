@@ -132,9 +132,10 @@ class View:
         view.__module__ = cls.__module__
         view.methods = cls.methods  # type: ignore
         view.provide_automatic_options = cls.provide_automatic_options  # type: ignore
-        return view
-
-
+    def __init_subclass__(cls, **kwargs: t.Any) ->None:
+        """TODO: Implement this function"""
+        """TODO: Implement this function"""
+        super().__init_subclass__(**kwargs)
 class MethodView(View):
     """Dispatches request methods to the corresponding instance methods.
     For example, if you implement a ``get`` method, it will be used to
