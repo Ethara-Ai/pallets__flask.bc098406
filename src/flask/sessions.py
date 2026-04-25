@@ -274,9 +274,8 @@ class SessionInterface:
         """
         raise NotImplementedError()
 
-    def save_session(
-        self, app: Flask, session: SessionMixin, response: Response
-    ) -> None:
+    def save_session(self, app: Flask, session: SessionMixin, response: Response
+        ) ->None:
         """This is called at the end of each request, after generating
         a response, before removing the request context. It is skipped
         if :meth:`is_null_session` returns ``True``.
