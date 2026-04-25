@@ -1383,7 +1383,7 @@ class Flask(App):
 
         appcontext_tearing_down.send(self, _async_wrapper=self.ensure_sync, exc=exc)
 
-    def app_context(self) -> AppContext:
+    def app_context(self) ->AppContext:
         """Create an :class:`~flask.ctx.AppContext`. Use as a ``with``
         block to push the context, which will make :data:`current_app`
         point at this application.
