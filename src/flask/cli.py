@@ -38,7 +38,7 @@ class NoAppException(click.UsageError):
     """Raised if an application cannot be found or loaded."""
 
 
-def find_best_app(module: ModuleType) -> Flask:
+def find_best_app(module: ModuleType) ->Flask:
     """Given a module instance this tries to find the best possible
     application in the module or raises an exception.
     """
