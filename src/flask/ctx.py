@@ -442,8 +442,9 @@ class RequestContext:
     ) -> None:
         self.pop(exc_value)
 
-    def __repr__(self) -> str:
-        return (
-            f"<{type(self).__name__} {self.request.url!r}"
-            f" [{self.request.method}] of {self.app.name}>"
-        )
+    def __repr__(self) ->str:
+            """TODO: Implement this function"""
+            return (
+                f"<{type(self).__name__} {self.request.url!r}"
+                f" [{self.request.method}] of {self.app.name}>"
+            )
