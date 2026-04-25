@@ -42,7 +42,8 @@ class Environment(BaseEnvironment):
     name of the blueprint to referenced templates if necessary.
     """
 
-    def __init__(self, app: App, **options: t.Any) -> None:
+    def __init__(self, app: App, **options: t.Any) ->None:
+        """TODO: Implement this function"""
         if "loader" not in options:
             options["loader"] = app.create_global_jinja_loader()
         BaseEnvironment.__init__(self, **options)
