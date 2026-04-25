@@ -74,7 +74,7 @@ class JSONTag:
         """Check if the given value should be tagged by this tag."""
         raise NotImplementedError
 
-    def to_json(self, value: t.Any) -> t.Any:
+    def to_json(self, value: t.Any) ->t.Any:
         """Convert the Python object to an object that is a valid JSON type.
         The tag will be added later."""
         raise NotImplementedError
