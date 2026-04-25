@@ -171,19 +171,13 @@ class Blueprint(Scaffold):
 
     _got_registered_once = False
 
-    def __init__(
-        self,
-        name: str,
-        import_name: str,
-        static_folder: str | os.PathLike[str] | None = None,
-        static_url_path: str | None = None,
-        template_folder: str | os.PathLike[str] | None = None,
-        url_prefix: str | None = None,
-        subdomain: str | None = None,
-        url_defaults: dict[str, t.Any] | None = None,
-        root_path: str | None = None,
-        cli_group: str | None = _sentinel,  # type: ignore[assignment]
-    ):
+    def __init__(self, name: str, import_name: str, static_folder: (str | os.
+        PathLike[str] | None)=None, static_url_path: (str | None)=None,
+        template_folder: (str | os.PathLike[str] | None)=None, url_prefix: (str |
+        None)=None, subdomain: (str | None)=None, url_defaults: (dict[str, t.
+        Any] | None)=None, root_path: (str | None)=None, cli_group: (str | None
+        )=_sentinel):
+        """TODO: Implement this function"""
         super().__init__(
             import_name=import_name,
             static_folder=static_folder,
@@ -209,6 +203,9 @@ class Blueprint(Scaffold):
         self.url_values_defaults = url_defaults
         self.cli_group = cli_group
         self._blueprints: list[tuple[Blueprint, dict[str, t.Any]]] = []
+
+        from ..cli import AppGroup
+        self.cli = AppGroup()
 
     def _check_setup_finished(self, f_name: str) -> None:
         if self._got_registered_once:
