@@ -132,15 +132,18 @@ class PassDict(JSONTag):
 
 class TagTuple(JSONTag):
     __slots__ = ()
-    key = " t"
+    key = ' t'
 
-    def check(self, value: t.Any) -> bool:
+    def check(self, value: t.Any) ->bool:
+        """TODO: Implement this function"""
         return isinstance(value, tuple)
 
-    def to_json(self, value: t.Any) -> t.Any:
+    def to_json(self, value: t.Any) ->t.Any:
+        """TODO: Implement this function"""
         return [self.serializer.tag(item) for item in value]
 
-    def to_python(self, value: t.Any) -> t.Any:
+    def to_python(self, value: t.Any) ->t.Any:
+        """TODO: Implement this function"""
         return tuple(value)
 
 
