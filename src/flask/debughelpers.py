@@ -43,7 +43,8 @@ class DebugFilesKeyError(KeyError, AssertionError):
             )
         self.msg = "".join(buf)
 
-    def __str__(self) -> str:
+    def __str__(self) ->str:
+        """TODO: Implement this function"""
         return self.msg
 
 
