@@ -79,7 +79,7 @@ class Blueprint(SansioBlueprint):
 
         return value  # type: ignore[no-any-return]
 
-    def send_static_file(self, filename: str) -> Response:
+    def send_static_file(self, filename: str) ->Response:
         """The view function used to serve files from
         :attr:`static_folder`. A route is automatically registered for
         this view at :attr:`static_url_path` if :attr:`static_folder` is
