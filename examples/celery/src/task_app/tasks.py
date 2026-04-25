@@ -5,7 +5,8 @@ from celery import Task
 
 
 @shared_task(ignore_result=False)
-def add(a: int, b: int) -> int:
+def add(a: int, b: int) ->int:
+    """TODO: Implement this function"""
     return a + b
 
 
