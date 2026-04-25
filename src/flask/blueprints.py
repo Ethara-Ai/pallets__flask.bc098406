@@ -52,7 +52,7 @@ class Blueprint(SansioBlueprint):
         # the app's commands to another CLI tool.
         self.cli.name = self.name
 
-    def get_send_file_max_age(self, filename: str | None) -> int | None:
+    def get_send_file_max_age(self, filename: (str | None)) ->(int | None):
         """Used by :func:`send_file` to determine the ``max_age`` cache
         value for a given file path if it wasn't passed.
 
@@ -77,7 +77,7 @@ class Blueprint(SansioBlueprint):
         if isinstance(value, timedelta):
             return int(value.total_seconds())
 
-        return value  # type: ignore[no-any-return]
+        return value
 
     def send_static_file(self, filename: str) -> Response:
         """The view function used to serve files from
