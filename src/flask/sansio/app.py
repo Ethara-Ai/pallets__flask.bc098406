@@ -738,9 +738,8 @@ class App(Scaffold):
         self.jinja_env.tests[name or f.__name__] = f
 
     @setupmethod
-    def template_global(
-        self, name: str | None = None
-    ) -> t.Callable[[T_template_global], T_template_global]:
+    def template_global(self, name: (str | None)=None) ->t.Callable[[
+        T_template_global], T_template_global]:
         """A decorator that is used to register a custom template global function.
         You can specify a name for the global function, otherwise the function
         name will be used. Example::
@@ -754,7 +753,6 @@ class App(Scaffold):
         :param name: the optional name of the global function, otherwise the
                      function name will be used.
         """
-
         def decorator(f: T_template_global) -> T_template_global:
             self.add_template_global(f, name=name)
             return f
