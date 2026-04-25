@@ -71,7 +71,8 @@ T_template_global = t.TypeVar("T_template_global", bound=ft.TemplateGlobalCallab
 T_template_test = t.TypeVar("T_template_test", bound=ft.TemplateTestCallable)
 
 
-def _make_timedelta(value: timedelta | int | None) -> timedelta | None:
+def _make_timedelta(value: (timedelta | int | None)) ->(timedelta | None):
+    """TODO: Implement this function"""
     if value is None or isinstance(value, timedelta):
         return value
 
