@@ -306,13 +306,8 @@ class RequestContext:
     database connections.
     """
 
-    def __init__(
-        self,
-        app: Flask,
-        environ: WSGIEnvironment,
-        request: Request | None = None,
-        session: SessionMixin | None = None,
-    ) -> None:
+    def __init__(self, app: Flask, environ: WSGIEnvironment, request: (
+        Request | None)=None, session: (SessionMixin | None)=None) ->None:
         self.app = app
         if request is None:
             request = app.request_class(environ)
@@ -325,16 +320,13 @@ class RequestContext:
             self.request.routing_exception = e
         self.flashes: list[tuple[str, str]] | None = None
         self.session: SessionMixin | None = session
-        # Functions that should be executed after the request on the response
-        # object.  These will be called before the regular "after_request"
-        # functions.
-        self._after_request_functions: list[ft.AfterRequestCallable[t.Any]] = []
-
+        # Track whether we pushed an app context along with this request
+        # context so we can pop it back off.
         self._cv_tokens: list[
             tuple[contextvars.Token[RequestContext], AppContext | None]
         ] = []
 
-    def copy(self) -> RequestContext:
+    def copy(self) ->RequestContext:
         """Creates a copy of this request context with the same request object.
         This can be used to move a request context to a different greenlet.
         Because the actual request object is the same this cannot be used to
@@ -354,17 +346,17 @@ class RequestContext:
             session=self.session,
         )
 
-    def match_request(self) -> None:
+    def match_request(self) ->None:
         """Can be overridden by a subclass to hook into the matching
         of the request.
         """
         try:
             result = self.url_adapter.match(return_rule=True)  # type: ignore
-            self.request.url_rule, self.request.view_args = result  # type: ignore
+            self.request.url_rule, self.request.view_args = result
         except HTTPException as e:
             self.request.routing_exception = e
 
-    def push(self) -> None:
+    def push(self) ->None:
         # Before we push the request context we have to ensure that there
         # is an application context.
         app_ctx = _cv_app.get(None)
@@ -393,7 +385,7 @@ class RequestContext:
         if self.url_adapter is not None:
             self.match_request()
 
-    def pop(self, exc: BaseException | None = _sentinel) -> None:  # type: ignore
+    def pop(self, exc: (BaseException | None)=_sentinel) ->None:
         """Pops the request context and unbinds it by doing that.  This will
         also trigger the execution of functions registered by the
         :meth:`~flask.Flask.teardown_request` decorator.
@@ -430,19 +422,15 @@ class RequestContext:
                     f"Popped wrong request context. ({ctx!r} instead of {self!r})"
                 )
 
-    def __enter__(self) -> RequestContext:
+    def __enter__(self) ->RequestContext:
         self.push()
         return self
 
-    def __exit__(
-        self,
-        exc_type: type | None,
-        exc_value: BaseException | None,
-        tb: TracebackType | None,
-    ) -> None:
+    def __exit__(self, exc_type: (type | None), exc_value: (BaseException |
+        None), tb: (TracebackType | None)) ->None:
         self.pop(exc_value)
 
-    def __repr__(self) -> str:
+    def __repr__(self) ->str:
         return (
             f"<{type(self).__name__} {self.request.url!r}"
             f" [{self.request.method}] of {self.app.name}>"
