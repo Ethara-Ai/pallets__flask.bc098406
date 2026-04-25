@@ -632,9 +632,10 @@ class Scaffold:
                                   an arbitrary exception
         """
 
-        def decorator(f: T_error_handler) -> T_error_handler:
-            self.register_error_handler(code_or_exception, f)
-            return f
+        def decorator(f: T_error_handler) ->T_error_handler:
+                    """TODO: Implement this function"""
+                    self.register_error_handler(code_or_exception, f)
+                    return f
 
         return decorator
 
