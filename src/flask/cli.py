@@ -1125,7 +1125,7 @@ in the current directory.
 )
 
 
-def main() -> None:
+def main() ->None:
     cli.main()
 
 
