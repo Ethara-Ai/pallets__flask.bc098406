@@ -475,9 +475,8 @@ class Blueprint(Scaffold):
         self.record_once(register_template)
 
     @setupmethod
-    def app_template_test(
-        self, name: str | None = None
-    ) -> t.Callable[[T_template_test], T_template_test]:
+    def app_template_test(self, name: (str | None)=None) ->t.Callable[[
+        T_template_test], T_template_test]:
         """Register a template test, available in any template rendered by the
         application. Equivalent to :meth:`.Flask.template_test`.
 
