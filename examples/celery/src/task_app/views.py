@@ -14,11 +14,12 @@ def result(id: str) -> dict[str, object]:
     return {
         "ready": ready,
         "successful": result.successful() if ready else None,
-        "value": result.get() if ready else result.result,
-    }
-
-
-@bp.post("/add")
+def add() ->dict[str, object]:
+    """TODO: Implement this function"""
+    a = request.form.get("a", type=int)
+    b = request.form.get("b", type=int)
+    result = tasks.add.delay(a, b)
+    return {"result_id": result.id}
 def add() -> dict[str, object]:
     a = request.form.get("a", type=int)
     b = request.form.get("b", type=int)
