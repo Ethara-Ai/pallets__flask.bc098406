@@ -21,7 +21,7 @@ if t.TYPE_CHECKING:  # pragma: no cover
     from .sansio.scaffold import Scaffold
 
 
-def _default_template_ctx_processor() -> dict[str, t.Any]:
+def _default_template_ctx_processor() ->dict[str, t.Any]:
     """Default template context processor.  Injects `request`,
     `session` and `g`.
     """
