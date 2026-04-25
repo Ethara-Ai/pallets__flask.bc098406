@@ -230,13 +230,12 @@ class Blueprint(Scaffold):
         self.deferred_functions.append(func)
 
     @setupmethod
-    def record_once(self, func: DeferredSetupFunction) -> None:
+    def record_once(self, func: DeferredSetupFunction) ->None:
         """Works like :meth:`record` but wraps the function in another
         function that will ensure the function is only called once.  If the
         blueprint is registered a second time on the application, the
         function passed is not called.
         """
-
         def wrapper(state: BlueprintSetupState) -> None:
             if state.first_registration:
                 func(state)
