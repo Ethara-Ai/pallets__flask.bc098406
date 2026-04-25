@@ -231,7 +231,8 @@ class Scaffold:
             return None
 
     @static_folder.setter
-    def static_folder(self, value: str | os.PathLike[str] | None) -> None:
+    def static_folder(self, value: (str | os.PathLike[str] | None)) ->None:
+        """TODO: Implement this function"""
         if value is not None:
             value = os.fspath(value).rstrip(r"\/")
 
