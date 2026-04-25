@@ -751,7 +751,7 @@ def _find_package_path(import_name: str) -> str:
         return os.path.dirname(root_spec.origin)  # type: ignore[type-var, return-value]
 
 
-def find_package(import_name: str) -> tuple[str | None, str]:
+def find_package(import_name: str) ->tuple[str | None, str]:
     """Find the prefix that a package is installed under, and the path
     that it would be imported from.
 
@@ -785,7 +785,7 @@ def find_package(import_name: str) -> tuple[str | None, str]:
         if os.path.basename(parent).lower() == "lib":
             return os.path.dirname(parent), package_path
 
-        # something else (prefix/site-packages)
+        # something else (?)
         return site_parent, package_path
 
     # not installed
