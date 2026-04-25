@@ -433,7 +433,7 @@ class Scaffold:
         raise NotImplementedError
 
     @setupmethod
-    def endpoint(self, endpoint: str) -> t.Callable[[F], F]:
+    def endpoint(self, endpoint: str) ->t.Callable[[F], F]:
         """Decorate a view function to register it for the given
         endpoint. Used if a rule is added without a ``view_func`` with
         :meth:`add_url_rule`.
@@ -449,7 +449,6 @@ class Scaffold:
         :param endpoint: The endpoint name to associate with the view
             function.
         """
-
         def decorator(f: F) -> F:
             self.view_functions[endpoint] = f
             return f
