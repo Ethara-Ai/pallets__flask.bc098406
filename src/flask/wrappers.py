@@ -60,9 +60,8 @@ class Request(RequestBase):
     def max_content_length(self) -> int | None:
         """The maximum number of bytes that will be read during this request. If
         this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge`
-        error is raised. If it is set to ``None``, no limit is enforced at the
-        Flask application level. However, if it is ``None`` and the request has
-        no ``Content-Length`` header and the WSGI server does not indicate that
+    def max_content_length(self, value: (int | None)) ->None:
+        self._max_content_length = value
         it terminates the stream, then no data is read to avoid an infinite
         stream.
 
