@@ -977,28 +977,27 @@ class Flask(App):
 
         return func
 
-    def async_to_sync(
-        self, func: t.Callable[..., t.Coroutine[t.Any, t.Any, t.Any]]
-    ) -> t.Callable[..., t.Any]:
-        """Return a sync function that will run the coroutine function.
+    def async_to_sync(self, func: t.Callable[..., t.Coroutine[t.Any, t.Any, t.Any]]
+            ) ->t.Callable[..., t.Any]:
+            """Return a sync function that will run the coroutine function.
 
-        .. code-block:: python
+            .. code-block:: python
 
-            result = app.async_to_sync(func)(*args, **kwargs)
+                result = app.async_to_sync(func)(*args, **kwargs)
 
-        Override this method to change how the app converts async code
-        to be synchronously callable.
+            Override this method to change how the app converts async code
+            to be synchronously callable.
 
-        .. versionadded:: 2.0
-        """
-        try:
-            from asgiref.sync import async_to_sync as asgiref_async_to_sync
-        except ImportError:
-            raise RuntimeError(
-                "Install Flask with the 'async' extra in order to use async views."
-            ) from None
+            .. versionadded:: 2.0
+            """
+            try:
+                from asgiref.sync import async_to_sync as asgiref_async_to_sync
+            except ImportError:
+                raise RuntimeError(
+                    "Install Flask with the 'async' extra in order to use async views."
+                ) from None
 
-        return asgiref_async_to_sync(func)
+            return asgiref_async_to_sync(func)
 
     def url_for(
         self,
