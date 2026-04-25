@@ -10,7 +10,7 @@ if t.TYPE_CHECKING:  # pragma: no cover
     from ..wrappers import Response
 
 
-def dumps(obj: t.Any, **kwargs: t.Any) -> str:
+def dumps(obj: t.Any, **kwargs: t.Any) ->str:
     """Serialize data as JSON.
 
     If :data:`~flask.current_app` is available, it will use its
