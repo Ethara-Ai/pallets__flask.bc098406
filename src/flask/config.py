@@ -320,9 +320,8 @@ class Config(dict):  # type: ignore[type-arg]
                 self[key] = value
         return True
 
-    def get_namespace(
-        self, namespace: str, lowercase: bool = True, trim_namespace: bool = True
-    ) -> dict[str, t.Any]:
+    def get_namespace(self, namespace: str, lowercase: bool=True,
+        trim_namespace: bool=True) ->dict[str, t.Any]:
         """Returns a dictionary containing a subset of configuration options
         that match the specified namespace/prefix. Example usage::
 
@@ -355,7 +354,7 @@ class Config(dict):  # type: ignore[type-arg]
             if not k.startswith(namespace):
                 continue
             if trim_namespace:
-                key = k[len(namespace) :]
+                key = k[len(namespace):]
             else:
                 key = k
             if lowercase:
