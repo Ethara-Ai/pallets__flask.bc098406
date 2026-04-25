@@ -890,7 +890,7 @@ class App(Scaffold):
         """
         return False
 
-    def redirect(self, location: str, code: int = 302) -> BaseResponse:
+    def redirect(self, location: str, code: int=302) ->BaseResponse:
         """Create a redirect response object.
 
         This is called by :func:`flask.redirect`, and can be called
@@ -902,11 +902,7 @@ class App(Scaffold):
         .. versionadded:: 2.2
             Moved from ``flask.redirect``, which calls this method.
         """
-        return _wz_redirect(
-            location,
-            code=code,
-            Response=self.response_class,  # type: ignore[arg-type]
-        )
+        return _wz_redirect(location, code=code, Response=self.response_class)
 
     def inject_url_defaults(self, endpoint: str, values: dict[str, t.Any]) -> None:
         """Injects the URL defaults for the given endpoint directly into
