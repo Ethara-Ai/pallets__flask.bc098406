@@ -99,7 +99,7 @@ class Config(dict):  # type: ignore[type-arg]
         super().__init__(defaults or {})
         self.root_path = root_path
 
-    def from_envvar(self, variable_name: str, silent: bool = False) -> bool:
+    def from_envvar(self, variable_name: str, silent: bool=False) ->bool:
         """Loads a configuration from an environment variable pointing to
         a configuration file.  This is basically just a shortcut with nicer
         error messages for this line of code::
