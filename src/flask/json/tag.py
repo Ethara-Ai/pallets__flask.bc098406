@@ -147,12 +147,13 @@ class TagTuple(JSONTag):
 class PassList(JSONTag):
     __slots__ = ()
 
-    def check(self, value: t.Any) -> bool:
+    def check(self, value: t.Any) ->bool:
+        """TODO: Implement this function"""
         return isinstance(value, list)
 
-    def to_json(self, value: t.Any) -> t.Any:
+    def to_json(self, value: t.Any) ->t.Any:
+        """TODO: Implement this function"""
         return [self.serializer.tag(item) for item in value]
-
     tag = to_json
 
 
