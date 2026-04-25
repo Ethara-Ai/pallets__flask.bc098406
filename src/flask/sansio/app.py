@@ -479,21 +479,21 @@ class App(Scaffold):
     def create_jinja_environment(self) -> Environment:
         raise NotImplementedError()
 
-    def make_config(self, instance_relative: bool = False) -> Config:
-        """Used to create the config attribute by the Flask constructor.
-        The `instance_relative` parameter is passed in from the constructor
-        of Flask (there named `instance_relative_config`) and indicates if
-        the config should be relative to the instance path or the root path
-        of the application.
+    def make_config(self, instance_relative: bool=False) ->Config:
+            """Used to create the config attribute by the Flask constructor.
+            The `instance_relative` parameter is passed in from the constructor
+            of Flask (there named `instance_relative_config`) and indicates if
+            the config should be relative to the instance path or the root path
+            of the application.
 
-        .. versionadded:: 0.8
-        """
-        root_path = self.root_path
-        if instance_relative:
-            root_path = self.instance_path
-        defaults = dict(self.default_config)
-        defaults["DEBUG"] = get_debug_flag()
-        return self.config_class(root_path, defaults)
+            .. versionadded:: 0.8
+            """
+            root_path = self.root_path
+            if instance_relative:
+                root_path = self.instance_path
+            defaults = dict(self.default_config)
+            defaults["DEBUG"] = get_debug_flag()
+            return self.config_class(root_path, defaults)
 
     def make_aborter(self) -> Aborter:
         """Create the object to assign to :attr:`aborter`. That object
