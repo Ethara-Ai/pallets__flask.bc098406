@@ -27,37 +27,16 @@ class Request(RequestBase):
     provides all of the attributes Werkzeug defines plus a few Flask
     specific ones.
     """
-
     json_module: t.Any = json
-
-    #: The internal URL rule that matched the request.  This can be
-    #: useful to inspect which methods are allowed for the URL from
-    #: a before/after handler (``request.url_rule.methods``) etc.
-    #: Though if the request's method was invalid for the URL rule,
-    #: the valid list is available in ``routing_exception.valid_methods``
-    #: instead (an attribute of the Werkzeug exception
-    #: :exc:`~werkzeug.exceptions.MethodNotAllowed`)
-    #: because the request was never internally bound.
-    #:
-    #: .. versionadded:: 0.6
     url_rule: Rule | None = None
-
-    #: A dict of view arguments that matched the request.  If an exception
-    #: happened when matching, this will be ``None``.
     view_args: dict[str, t.Any] | None = None
-
-    #: If matching the URL failed, this is the exception that will be
-    #: raised / was raised as part of the request handling.  This is
-    #: usually a :exc:`~werkzeug.exceptions.NotFound` exception or
-    #: something similar.
     routing_exception: HTTPException | None = None
-
     _max_content_length: int | None = None
     _max_form_memory_size: int | None = None
     _max_form_parts: int | None = None
 
     @property
-    def max_content_length(self) -> int | None:
+    def max_content_length(self) ->(int | None):
         """The maximum number of bytes that will be read during this request. If
         this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge`
         error is raised. If it is set to ``None``, no limit is enforced at the
@@ -80,17 +59,17 @@ class Request(RequestBase):
         if self._max_content_length is not None:
             return self._max_content_length
 
-        if not current_app:
-            return super().max_content_length
+        if current_app:
+            return current_app.config["MAX_CONTENT_LENGTH"]  # type: ignore[no-any-return]
 
-        return current_app.config["MAX_CONTENT_LENGTH"]  # type: ignore[no-any-return]
+        return None
 
     @max_content_length.setter
-    def max_content_length(self, value: int | None) -> None:
+    def max_content_length(self, value: (int | None)) ->None:
         self._max_content_length = value
 
     @property
-    def max_form_memory_size(self) -> int | None:
+    def max_form_memory_size(self) ->(int | None):
         """The maximum size in bytes any non-file form field may be in a
         ``multipart/form-data`` body. If this limit is exceeded, a 413
         :exc:`~werkzeug.exceptions.RequestEntityTooLarge` error is raised. If it
@@ -107,17 +86,17 @@ class Request(RequestBase):
         if self._max_form_memory_size is not None:
             return self._max_form_memory_size
 
-        if not current_app:
-            return super().max_form_memory_size
+        if current_app:
+            return current_app.config["MAX_FORM_MEMORY_SIZE"]  # type: ignore[no-any-return]
 
-        return current_app.config["MAX_FORM_MEMORY_SIZE"]  # type: ignore[no-any-return]
+        return None
 
     @max_form_memory_size.setter
-    def max_form_memory_size(self, value: int | None) -> None:
+    def max_form_memory_size(self, value: (int | None)) ->None:
         self._max_form_memory_size = value
 
-    @property  # type: ignore[override]
-    def max_form_parts(self) -> int | None:
+    @property
+    def max_form_parts(self) ->(int | None):
         """The maximum number of fields that may be present in a
         ``multipart/form-data`` body. If this limit is exceeded, a 413
         :exc:`~werkzeug.exceptions.RequestEntityTooLarge` error is raised. If it
@@ -134,17 +113,17 @@ class Request(RequestBase):
         if self._max_form_parts is not None:
             return self._max_form_parts
 
-        if not current_app:
-            return super().max_form_parts
+        if current_app:
+            return current_app.config["MAX_FORM_PARTS"]  # type: ignore[no-any-return]
 
-        return current_app.config["MAX_FORM_PARTS"]  # type: ignore[no-any-return]
+        return None
 
     @max_form_parts.setter
-    def max_form_parts(self, value: int | None) -> None:
+    def max_form_parts(self, value: (int | None)) ->None:
         self._max_form_parts = value
 
     @property
-    def endpoint(self) -> str | None:
+    def endpoint(self) ->(str | None):
         """The endpoint that matched the request URL.
 
         This will be ``None`` if matching failed or has not been
@@ -154,10 +133,67 @@ class Request(RequestBase):
         reconstruct the same URL or a modified URL.
         """
         if self.url_rule is not None:
-            return self.url_rule.endpoint  # type: ignore[no-any-return]
+            return self.url_rule.endpoint
 
         return None
 
+    @property
+    def blueprint(self) ->(str | None):
+        """The registered name of the current blueprint.
+
+        This will be ``None`` if the endpoint is not part of a
+        blueprint, or if URL matching failed or has not been performed
+        yet.
+
+        This does not necessarily match the name the blueprint was
+        created with. It may have been nested, or registered with a
+        different name.
+        """
+        endpoint = self.endpoint
+
+        if endpoint is not None and "." in endpoint:
+            return endpoint.rpartition(".")[0]
+
+        return None
+
+    @property
+    def blueprints(self) ->list[str]:
+        """The registered names of the current blueprint upwards through
+        parent blueprints.
+
+        This will be an empty list if there is no current blueprint, or
+        if URL matching failed.
+
+        .. versionadded:: 2.0.1
+        """
+        name = self.blueprint
+
+        if name is None:
+            return []
+
+        return _split_blueprint_path(name)
+
+    def _load_form_data(self) ->None:
+        super()._load_form_data()
+
+        if (
+            current_app
+            and current_app.debug
+            and self.mimetype != "multipart/form-data"
+            and not self.files
+        ):
+            from .debughelpers import attach_enctype_error_multidict
+
+            attach_enctype_error_multidict(self)
+
+    def on_json_loading_failed(self, e: (ValueError | None)) ->t.Any:
+        try:
+            return super().on_json_loading_failed(e)
+        except BadRequest as ebr:
+            if current_app and current_app.debug:
+                raise
+
+            raise BadRequest() from ebr
     @property
     def blueprint(self) -> str | None:
         """The registered name of the current blueprint.
