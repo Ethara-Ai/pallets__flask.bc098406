@@ -87,16 +87,16 @@ def attach_enctype_error_multidict(request: Request) -> None:
     """
     oldcls = request.files.__class__
 
-    class newcls(oldcls):  # type: ignore[valid-type, misc]
-        def __getitem__(self, key: str) -> t.Any:
+    class newcls(oldcls):
+
+        def __getitem__(self, key: str) ->t.Any:
             try:
                 return super().__getitem__(key)
-            except KeyError as e:
+            except KeyError:
                 if key not in request.form:
                     raise
-
                 raise DebugFilesKeyError(request, key).with_traceback(
-                    e.__traceback__
+                    __import__("sys").exc_info()[2]
                 ) from None
 
     newcls.__name__ = oldcls.__name__
