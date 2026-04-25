@@ -91,7 +91,7 @@ def find_best_app(module: ModuleType) -> Flask:
     )
 
 
-def _called_with_wrong_args(f: t.Callable[..., Flask]) -> bool:
+def _called_with_wrong_args(f: t.Callable[..., Flask]) ->bool:
     """Check whether calling a function raised a ``TypeError`` because
     the call failed or because something in the factory raised the
     error.
