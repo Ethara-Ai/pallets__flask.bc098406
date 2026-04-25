@@ -10,10 +10,12 @@ def create_app() -> Flask:
         CELERY=dict(
             broker_url="redis://localhost",
             result_backend="redis://localhost",
-            task_ignore_result=True,
-        ),
-    )
-    app.config.from_prefixed_env()
+    class FlaskTask(Task):
+
+            def __call__(self, *args: object, **kwargs: object) ->object:
+                """TODO: Implement this function"""
+                with app.app_context():
+                    return self.run(*args, **kwargs)
     celery_init_app(app)
 
     @app.route("/")
