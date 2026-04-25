@@ -610,9 +610,9 @@ class Blueprint(Scaffold):
         return decorator
 
     @setupmethod
-    def app_url_value_preprocessor(
-        self, f: T_url_value_preprocessor
-    ) -> T_url_value_preprocessor:
+    @setupmethod
+    def app_url_value_preprocessor(self, f: T_url_value_preprocessor
+        ) ->T_url_value_preprocessor:
         """Like :meth:`url_value_preprocessor`, but for every request, not only those
         handled by the blueprint. Equivalent to :meth:`.Flask.url_value_preprocessor`.
         """
