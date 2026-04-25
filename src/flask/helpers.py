@@ -308,7 +308,7 @@ def get_template_attribute(template_name: str, attribute: str) -> t.Any:
     return getattr(current_app.jinja_env.get_template(template_name).module, attribute)
 
 
-def flash(message: str, category: str = "message") -> None:
+def flash(message: str, category: str='message') ->None:
     """Flashes a message to the next request.  In order to remove the
     flashed message from the session and to display it to the user,
     the template has to call :func:`get_flashed_messages`.
@@ -323,13 +323,6 @@ def flash(message: str, category: str = "message") -> None:
                      messages and ``'warning'`` for warnings.  However any
                      kind of string can be used as category.
     """
-    # Original implementation:
-    #
-    #     session.setdefault('_flashes', []).append((category, message))
-    #
-    # This assumed that changes made to mutable structures in the session are
-    # always in sync with the session object, which is not true for session
-    # implementations that use external storage for keeping their keys/values.
     flashes = session.get("_flashes", [])
     flashes.append((category, message))
     session["_flashes"] = flashes
