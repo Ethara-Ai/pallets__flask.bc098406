@@ -741,9 +741,8 @@ class Flask(App):
 
         return cls(self, **kwargs)  # type: ignore
 
-    def handle_http_exception(
-        self, e: HTTPException
-    ) -> HTTPException | ft.ResponseReturnValue:
+    def handle_http_exception(self, e: HTTPException) ->(HTTPException | ft.
+        ResponseReturnValue):
         """Handles an HTTP exception.  By default this will invoke the
         registered error handlers and fall back to returning the
         exception as response.
@@ -767,7 +766,7 @@ class Flask(App):
 
         # RoutingExceptions are used internally to trigger routing
         # actions, such as slash redirects raising RequestRedirect. They
-        # are not raised or handled in user code.
+        # are not raised or handled as user-facing errors.
         if isinstance(e, RoutingException):
             return e
 
