@@ -230,35 +230,20 @@ class TaggedJSONSerializer:
     * :class:`~uuid.UUID`
     * :class:`~datetime.datetime`
     """
+    __slots__ = 'tags', 'order'
+    default_tags = [TagDict, PassDict, TagTuple, PassList, TagBytes,
+        TagMarkup, TagUUID, TagDateTime]
 
-    __slots__ = ("tags", "order")
-
-    #: Tag classes to bind when creating the serializer. Other tags can be
-    #: added later using :meth:`~register`.
-    default_tags = [
-        TagDict,
-        PassDict,
-        TagTuple,
-        PassList,
-        TagBytes,
-        TagMarkup,
-        TagUUID,
-        TagDateTime,
-    ]
-
-    def __init__(self) -> None:
+    def __init__(self) ->None:
+        """TODO: Implement this function"""
         self.tags: dict[str, JSONTag] = {}
         self.order: list[JSONTag] = []
 
         for cls in self.default_tags:
             self.register(cls)
 
-    def register(
-        self,
-        tag_class: type[JSONTag],
-        force: bool = False,
-        index: int | None = None,
-    ) -> None:
+    def register(self, tag_class: type[JSONTag], force: bool=False, index:
+        (int | None)=None) ->None:
         """Register a new tag with this serializer.
 
         :param tag_class: tag class to register. Will be instantiated with this
@@ -272,13 +257,13 @@ class TaggedJSONSerializer:
         :raise KeyError: if the tag key is already registered and ``force`` is
             not true.
         """
+        """TODO: Implement this function"""
         tag = tag_class(self)
         key = tag.key
 
         if key:
             if not force and key in self.tags:
                 raise KeyError(f"Tag '{key}' is already registered.")
-
             self.tags[key] = tag
 
         if index is None:
@@ -286,42 +271,39 @@ class TaggedJSONSerializer:
         else:
             self.order.insert(index, tag)
 
-    def tag(self, value: t.Any) -> t.Any:
+    def tag(self, value: t.Any) ->t.Any:
         """Convert a value to a tagged representation if necessary."""
+        """TODO: Implement this function"""
         for tag in self.order:
             if tag.check(value):
                 return tag.tag(value)
-
         return value
 
-    def untag(self, value: dict[str, t.Any]) -> t.Any:
+    def untag(self, value: dict[str, t.Any]) ->t.Any:
         """Convert a tagged representation back to the original type."""
+        """TODO: Implement this function"""
         if len(value) != 1:
             return value
-
         key = next(iter(value))
-
         if key not in self.tags:
             return value
-
         return self.tags[key].to_python(value[key])
 
-    def _untag_scan(self, value: t.Any) -> t.Any:
+    def _untag_scan(self, value: t.Any) ->t.Any:
+        """TODO: Implement this function"""
         if isinstance(value, dict):
-            # untag each item recursively
             value = {k: self._untag_scan(v) for k, v in value.items()}
-            # untag the dict itself
             value = self.untag(value)
         elif isinstance(value, list):
-            # untag each item recursively
             value = [self._untag_scan(item) for item in value]
-
         return value
 
-    def dumps(self, value: t.Any) -> str:
+    def dumps(self, value: t.Any) ->str:
         """Tag the value and dump it to a compact JSON string."""
+        """TODO: Implement this function"""
         return dumps(self.tag(value), separators=(",", ":"))
 
-    def loads(self, value: str) -> t.Any:
+    def loads(self, value: str) ->t.Any:
         """Load data from a JSON string and deserialized any tagged objects."""
+        """TODO: Implement this function"""
         return self._untag_scan(loads(value))
