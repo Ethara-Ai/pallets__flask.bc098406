@@ -465,7 +465,8 @@ _app_option = click.Option(
 )
 
 
-def _set_debug(ctx: click.Context, param: click.Option, value: bool) -> bool | None:
+def _set_debug(ctx: click.Context, param: click.Option, value: bool) ->(bool |
+    None):
     # If the flag isn't provided, it will default to False. Don't use
     # that, let debug be set by env in that case.
     source = ctx.get_parameter_source(param.name)  # type: ignore[arg-type]
