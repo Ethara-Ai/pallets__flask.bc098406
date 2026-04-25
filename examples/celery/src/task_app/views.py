@@ -8,9 +8,16 @@ bp = Blueprint("tasks", __name__, url_prefix="/tasks")
 
 
 @bp.get("/result/<id>")
-def result(id: str) -> dict[str, object]:
+def result(id: str) ->dict[str, object]:
+    """TODO: Implement this function"""
+    """TODO: Implement this function"""
     result = AsyncResult(id)
     ready = result.ready()
+    return {
+        "ready": ready,
+        "successful": result.successful() if ready else None,
+        "value": result.get() if ready else result.result,
+    }
     return {
         "ready": ready,
         "successful": result.successful() if ready else None,
