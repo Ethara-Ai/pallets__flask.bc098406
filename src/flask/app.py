@@ -950,18 +950,18 @@ class Flask(App):
             )
         return response
 
-    def make_default_options_response(self) -> Response:
-        """This method is called to create the default ``OPTIONS`` response.
-        This can be changed through subclassing to change the default
-        behavior of ``OPTIONS`` responses.
+    def make_default_options_response(self) ->Response:
+            """This method is called to create the default ``OPTIONS`` response.
+            This can be changed through subclassing to change the default
+            behavior of ``OPTIONS`` responses.
 
-        .. versionadded:: 0.7
-        """
-        adapter = request_ctx.url_adapter
-        methods = adapter.allowed_methods()  # type: ignore[union-attr]
-        rv = self.response_class()
-        rv.allow.update(methods)
-        return rv
+            .. versionadded:: 0.7
+            """
+            adapter = request_ctx.url_adapter
+            methods = adapter.allowed_methods()
+            rv = self.response_class()
+            rv.allow.update(methods)
+            return rv
 
     def ensure_sync(self, func: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
         """Ensure that the function is synchronous for WSGI workers.
