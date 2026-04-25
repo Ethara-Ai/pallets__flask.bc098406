@@ -701,9 +701,8 @@ def _path_is_ancestor(path: str, other: str) -> bool:
     return os.path.join(path, other[len(path) :].lstrip(os.sep)) == other
 
 
-def load_dotenv(
-    path: str | os.PathLike[str] | None = None, load_defaults: bool = True
-) -> bool:
+def load_dotenv(path: (str | os.PathLike[str] | None)=None, load_defaults:
+    bool=True) ->bool:
     """Load "dotenv" files to set environment variables. A given path takes
     precedence over ``.env``, which takes precedence over ``.flaskenv``. After
     loading and combining these files, values are only set if the key is not
@@ -738,35 +737,32 @@ def load_dotenv(
     try:
         import dotenv
     except ImportError:
-        if path or os.path.isfile(".env") or os.path.isfile(".flaskenv"):
+        if path or (load_defaults and any(
+            os.path.isfile(n) for n in (".env", ".flaskenv")
+        )):
             click.secho(
-                " * Tip: There are .env files present. Install python-dotenv"
-                " to use them.",
+                " * Tip: There are .env or .flaskenv files present."
+                ' Do "pip install python-dotenv" to use them.',
                 fg="yellow",
                 err=True,
             )
 
         return False
 
-    data: dict[str, str | None] = {}
+    loaded = False
+
+    if path is not None:
+        if os.path.isfile(path):
+            loaded = dotenv.load_dotenv(path, encoding="utf-8") or loaded
 
     if load_defaults:
-        for default_name in (".flaskenv", ".env"):
-            if not (default_path := dotenv.find_dotenv(default_name, usecwd=True)):
-                continue
+        for name in (".env", ".flaskenv"):
+            found = dotenv.find_dotenv(name, usecwd=True)
 
-            data |= dotenv.dotenv_values(default_path, encoding="utf-8")
+            if found:
+                loaded = dotenv.load_dotenv(found, encoding="utf-8") or loaded
 
-    if path is not None and os.path.isfile(path):
-        data |= dotenv.dotenv_values(path, encoding="utf-8")
-
-    for key, value in data.items():
-        if key in os.environ or value is None:
-            continue
-
-        os.environ[key] = value
-
-    return bool(data)  # True if at least one env var was loaded.
+    return loaded
 
 
 def show_server_banner(debug: bool, app_import_path: str | None) -> None:
