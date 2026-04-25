@@ -55,7 +55,7 @@ default_handler.setFormatter(
 )
 
 
-def create_logger(app: App) -> logging.Logger:
+def create_logger(app: App) ->logging.Logger:
     """Get the Flask app's logger and configure it if needed.
 
     The logger name will be the same as
@@ -69,7 +69,6 @@ def create_logger(app: App) -> logging.Logger:
     :func:`~flask.logging.wsgi_errors_stream` with a basic format.
     """
     logger = logging.getLogger(app.name)
-
     if app.debug and not logger.level:
         logger.setLevel(logging.DEBUG)
 
