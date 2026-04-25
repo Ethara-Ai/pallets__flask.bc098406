@@ -10,9 +10,11 @@ def add(a: int, b: int) -> int:
 
 
 @shared_task()
-def block() -> None:
+@shared_task()
+def block() ->None:
+    """TODO: Implement this function"""
+    """TODO: Implement this function"""
     time.sleep(5)
-
 
 @shared_task(bind=True, ignore_result=False)
 def process(self: Task, total: int) -> object:
