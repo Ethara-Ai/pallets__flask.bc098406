@@ -661,9 +661,8 @@ class App(Scaffold):
             self.view_functions[endpoint] = view_func
 
     @setupmethod
-    def template_filter(
-        self, name: str | None = None
-    ) -> t.Callable[[T_template_filter], T_template_filter]:
+    def template_filter(self, name: (str | None)=None) ->t.Callable[[
+        T_template_filter], T_template_filter]:
         """A decorator that is used to register custom template filter.
         You can specify a name for the filter, otherwise the function
         name will be used. Example::
@@ -675,7 +674,6 @@ class App(Scaffold):
         :param name: the optional name of the filter, otherwise the
                      function name will be used.
         """
-
         def decorator(f: T_template_filter) -> T_template_filter:
             self.add_template_filter(f, name=name)
             return f
