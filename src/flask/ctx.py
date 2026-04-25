@@ -152,7 +152,7 @@ def after_this_request(
 F = t.TypeVar("F", bound=t.Callable[..., t.Any])
 
 
-def copy_current_request_context(f: F) -> F:
+def copy_current_request_context(f: F) ->F:
     """A helper function that decorates a function to retain the current
     request context.  This is useful when working with greenlets.  The moment
     the function is decorated a copy of the request context is created and
@@ -187,8 +187,8 @@ def copy_current_request_context(f: F) -> F:
     ctx = ctx.copy()
 
     def wrapper(*args: t.Any, **kwargs: t.Any) -> t.Any:
-        with ctx:  # type: ignore[union-attr]
-            return ctx.app.ensure_sync(f)(*args, **kwargs)  # type: ignore[union-attr]
+        with ctx:
+            return ctx.app.ensure_sync(f)(*args, **kwargs)
 
     return update_wrapper(wrapper, f)  # type: ignore[return-value]
 
