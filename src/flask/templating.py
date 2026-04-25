@@ -185,10 +185,8 @@ def _stream(
     return rv
 
 
-def stream_template(
-    template_name_or_list: str | Template | list[str | Template],
-    **context: t.Any,
-) -> t.Iterator[str]:
+def stream_template(template_name_or_list: (str | Template | list[str |
+    Template]), **context: t.Any) ->t.Iterator[str]:
     """Render a template by name with the given context as a stream.
     This returns an iterator of strings, which can be used as a
     streaming response from a view.
