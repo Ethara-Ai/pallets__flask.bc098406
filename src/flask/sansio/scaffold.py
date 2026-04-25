@@ -698,7 +698,7 @@ class Scaffold:
             return exc_class, None
 
 
-def _endpoint_from_view_func(view_func: ft.RouteCallable) -> str:
+def _endpoint_from_view_func(view_func: ft.RouteCallable) ->str:
     """Internal helper that returns the default endpoint for a given
     function.  This always is the function name.
     """
