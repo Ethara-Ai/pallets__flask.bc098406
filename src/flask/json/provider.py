@@ -72,9 +72,9 @@ class JSONProvider:
         """
         return self.loads(fp.read(), **kwargs)
 
-    def _prepare_response_obj(
-        self, args: tuple[t.Any, ...], kwargs: dict[str, t.Any]
-    ) -> t.Any:
+    def _prepare_response_obj(self, args: tuple[t.Any, ...], kwargs: dict[str,
+        t.Any]) ->t.Any:
+        """TODO: Implement this function"""
         if args and kwargs:
             raise TypeError("app.json.response() takes either args or kwargs, not both")
 
