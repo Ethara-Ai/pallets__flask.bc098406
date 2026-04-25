@@ -75,7 +75,7 @@ class _AppCtxGlobals:
         """
         return self.__dict__.get(name, default)
 
-    def pop(self, name: str, default: t.Any = _sentinel) -> t.Any:
+    def pop(self, name: str, default: t.Any=_sentinel) ->t.Any:
         """Get and remove an attribute by name. Like :meth:`dict.pop`.
 
         :param name: Name of attribute to pop.
@@ -86,8 +86,7 @@ class _AppCtxGlobals:
         """
         if default is _sentinel:
             return self.__dict__.pop(name)
-        else:
-            return self.__dict__.pop(name, default)
+        return self.__dict__.pop(name, default)
 
     def setdefault(self, name: str, default: t.Any = None) -> t.Any:
         """Get the value of an attribute if it is present, otherwise
