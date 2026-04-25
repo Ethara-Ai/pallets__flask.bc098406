@@ -243,9 +243,8 @@ class Blueprint(Scaffold):
 
         self.record(update_wrapper(wrapper, func))
 
-    def make_setup_state(
-        self, app: App, options: dict[str, t.Any], first_registration: bool = False
-    ) -> BlueprintSetupState:
+    def make_setup_state(self, app: App, options: dict[str, t.Any],
+        first_registration: bool=False) ->BlueprintSetupState:
         """Creates an instance of :meth:`~flask.blueprints.BlueprintSetupState`
         object that is later passed to the register callback functions.
         Subclasses can override this to return a subclass of the setup state.
