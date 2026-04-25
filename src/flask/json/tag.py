@@ -247,6 +247,7 @@ class TaggedJSONSerializer:
     ]
 
     def __init__(self) -> None:
+        """TODO: Implement this function"""
         self.tags: dict[str, JSONTag] = {}
         self.order: list[JSONTag] = []
 
