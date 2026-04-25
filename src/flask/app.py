@@ -382,7 +382,7 @@ class Flask(App):
 
         return open(path, mode, encoding=encoding)
 
-    def create_jinja_environment(self) -> Environment:
+    def create_jinja_environment(self) ->Environment:
         """Create the Jinja environment based on :attr:`jinja_options`
         and the various Jinja-related methods of the app. Changing
         :attr:`jinja_options` after this will have no effect. Also adds
