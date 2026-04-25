@@ -662,17 +662,18 @@ class FlaskGroup(AppGroup):
 
         return sorted(rv)
 
-    def make_context(
-        self,
-        info_name: str | None,
-        args: list[str],
-        parent: click.Context | None = None,
-        **extra: t.Any,
-    ) -> click.Context:
-        # Set a flag to tell app.run to become a no-op. If app.run was
-        # not in a __name__ == __main__ guard, it would start the server
-        # when importing, blocking whatever command is being called.
+    def make_context(self, info_name: (str | None), args: list[str], parent: (
+        click.Context | None)=None, **extra: t.Any) ->click.Context:
+        """TODO: Implement this function"""
+        # Set a flag to tell app.run to become a no-op. If app.run was not
+        # called, this property will be set to True. This is done before
+        # loading dotenv so that env vars can be read by app factories.
         os.environ["FLASK_RUN_FROM_CLI"] = "true"
+
+        # Attempt to load .env and .flaskenv files. The --env-file option
+        # can cause another file to be loaded.
+        if get_load_dotenv(self.load_dotenv):
+            load_dotenv()
 
         if "obj" not in extra and "obj" not in self.context_settings:
             extra["obj"] = ScriptInfo(
