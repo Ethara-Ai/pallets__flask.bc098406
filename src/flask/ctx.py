@@ -193,7 +193,7 @@ def copy_current_request_context(f: F) -> F:
     return update_wrapper(wrapper, f)  # type: ignore[return-value]
 
 
-def has_request_context() -> bool:
+def has_request_context() ->bool:
     """If you have code that wants to test if a request context is there or
     not this function can be used.  For instance, you may want to take advantage
     of request information if the request object is available, but fail
