@@ -190,15 +190,18 @@ class TagMarkup(JSONTag):
 
 class TagUUID(JSONTag):
     __slots__ = ()
-    key = " u"
+    key = ' u'
 
-    def check(self, value: t.Any) -> bool:
+    def check(self, value: t.Any) ->bool:
+        """TODO: Implement this function"""
         return isinstance(value, UUID)
 
-    def to_json(self, value: t.Any) -> t.Any:
+    def to_json(self, value: t.Any) ->t.Any:
+        """TODO: Implement this function"""
         return value.hex
 
-    def to_python(self, value: t.Any) -> t.Any:
+    def to_python(self, value: t.Any) ->t.Any:
+        """TODO: Implement this function"""
         return UUID(value)
 
 
