@@ -365,14 +365,10 @@ class Scaffold:
         return decorator
 
     @setupmethod
-    def add_url_rule(
-        self,
-        rule: str,
-        endpoint: str | None = None,
-        view_func: ft.RouteCallable | None = None,
-        provide_automatic_options: bool | None = None,
-        **options: t.Any,
-    ) -> None:
+    @setupmethod
+    def add_url_rule(self, rule: str, endpoint: (str | None)=None, view_func: (
+        ft.RouteCallable | None)=None, provide_automatic_options: (bool | None)
+        =None, **options: t.Any) ->None:
         """Register a rule for routing incoming requests and building
         URLs. The :meth:`route` decorator is a shortcut to call this
         with the ``view_func`` argument. These are equivalent:
