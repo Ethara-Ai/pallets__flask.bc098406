@@ -123,9 +123,8 @@ class Config(dict):  # type: ignore[type-arg]
             )
         return self.from_pyfile(rv, silent=silent)
 
-    def from_prefixed_env(
-        self, prefix: str = "FLASK", *, loads: t.Callable[[str], t.Any] = json.loads
-    ) -> bool:
+    def from_prefixed_env(self, prefix: str='FLASK', *, loads: t.Callable[[str],
+        t.Any]=json.loads) ->bool:
         """Load any environment variables that start with ``FLASK_``,
         dropping the prefix from the env key for the config key. Values
         are passed through a loading function to attempt to convert them
@@ -150,13 +149,13 @@ class Config(dict):  # type: ignore[type-arg]
         .. versionadded:: 2.1
         """
         prefix = f"{prefix}_"
+        len_prefix = len(prefix)
 
         for key in sorted(os.environ):
             if not key.startswith(prefix):
                 continue
 
             value = os.environ[key]
-            key = key.removeprefix(prefix)
 
             try:
                 value = loads(value)
@@ -164,20 +163,19 @@ class Config(dict):  # type: ignore[type-arg]
                 # Keep the value as a string if loading failed.
                 pass
 
+            key = key[len_prefix:]
+
             if "__" not in key:
-                # A non-nested key, set directly.
                 self[key] = value
                 continue
 
-            # Traverse nested dictionaries with keys separated by "__".
+            # Traverse nested dicts, creating them as needed.
             current = self
             *parts, tail = key.split("__")
 
             for part in parts:
-                # If an intermediate dict does not exist, create it.
                 if part not in current:
                     current[part] = {}
-
                 current = current[part]
 
             current[tail] = value
