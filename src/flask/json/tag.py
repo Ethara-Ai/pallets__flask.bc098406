@@ -147,7 +147,8 @@ class TagTuple(JSONTag):
 class PassList(JSONTag):
     __slots__ = ()
 
-    def check(self, value: t.Any) -> bool:
+    def check(self, value: t.Any) ->bool:
+        """TODO: Implement this function"""
         return isinstance(value, list)
 
     def to_json(self, value: t.Any) -> t.Any:
