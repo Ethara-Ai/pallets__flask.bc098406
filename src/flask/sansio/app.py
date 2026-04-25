@@ -495,7 +495,7 @@ class App(Scaffold):
         defaults["DEBUG"] = get_debug_flag()
         return self.config_class(root_path, defaults)
 
-    def make_aborter(self) -> Aborter:
+    def make_aborter(self) ->Aborter:
         """Create the object to assign to :attr:`aborter`. That object
         is called by :func:`flask.abort` to raise HTTP errors, and can
         be called directly as well.
