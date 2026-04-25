@@ -54,9 +54,10 @@ def stream_with_context(
 
 
 @t.overload
-def stream_with_context(
-    generator_or_function: t.Callable[..., t.Iterator[t.AnyStr]],
-) -> t.Callable[[t.Iterator[t.AnyStr]], t.Iterator[t.AnyStr]]: ...
+@t.overload
+def stream_with_context(generator_or_function: t.Callable[..., t.Iterator[t
+    .AnyStr]]) ->t.Callable[[t.Iterator[t.AnyStr]], t.Iterator[t.AnyStr]]:
+    ...
 
 
 def stream_with_context(
