@@ -484,7 +484,7 @@ class Scaffold:
         return f
 
     @setupmethod
-    def after_request(self, f: T_after_request) -> T_after_request:
+    def after_request(self, f: T_after_request) ->T_after_request:
         """Register a function to run after each request to this object.
 
         The function is called with the response object, and must return
