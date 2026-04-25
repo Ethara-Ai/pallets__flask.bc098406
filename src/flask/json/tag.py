@@ -306,16 +306,14 @@ class TaggedJSONSerializer:
 
         return self.tags[key].to_python(value[key])
 
-    def _untag_scan(self, value: t.Any) -> t.Any:
+    def _untag_scan(self, value: t.Any) ->t.Any:
+        """TODO: Implement this function"""
         if isinstance(value, dict):
-            # untag each item recursively
+            # untag children before untagging the dict itself
             value = {k: self._untag_scan(v) for k, v in value.items()}
-            # untag the dict itself
             value = self.untag(value)
         elif isinstance(value, list):
-            # untag each item recursively
             value = [self._untag_scan(item) for item in value]
-
         return value
 
     def dumps(self, value: t.Any) -> str:
