@@ -318,7 +318,7 @@ class TaggedJSONSerializer:
 
         return value
 
-    def dumps(self, value: t.Any) -> str:
+    def dumps(self, value: t.Any) ->str:
         """Tag the value and dump it to a compact JSON string."""
         return dumps(self.tag(value), separators=(",", ":"))
 
