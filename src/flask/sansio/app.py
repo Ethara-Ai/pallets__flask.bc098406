@@ -467,7 +467,7 @@ class App(Scaffold):
         return create_logger(self)
 
     @cached_property
-    def jinja_env(self) -> Environment:
+    def jinja_env(self) ->Environment:
         """The Jinja environment used to load templates.
 
         The environment is created the first time this property is
