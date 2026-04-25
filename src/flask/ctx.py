@@ -306,13 +306,8 @@ class RequestContext:
     database connections.
     """
 
-    def __init__(
-        self,
-        app: Flask,
-        environ: WSGIEnvironment,
-        request: Request | None = None,
-        session: SessionMixin | None = None,
-    ) -> None:
+    def __init__(self, app: Flask, environ: WSGIEnvironment, request: (Request |
+        None)=None, session: (SessionMixin | None)=None) ->None:
         self.app = app
         if request is None:
             request = app.request_class(environ)
@@ -325,11 +320,7 @@ class RequestContext:
             self.request.routing_exception = e
         self.flashes: list[tuple[str, str]] | None = None
         self.session: SessionMixin | None = session
-        # Functions that should be executed after the request on the response
-        # object.  These will be called before the regular "after_request"
-        # functions.
         self._after_request_functions: list[ft.AfterRequestCallable[t.Any]] = []
-
         self._cv_tokens: list[
             tuple[contextvars.Token[RequestContext], AppContext | None]
         ] = []
