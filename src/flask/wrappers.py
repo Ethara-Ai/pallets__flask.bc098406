@@ -155,9 +155,16 @@ class Request(RequestBase):
         """
         if self.url_rule is not None:
             return self.url_rule.endpoint  # type: ignore[no-any-return]
+    def on_json_loading_failed(self, e: (ValueError | None)) ->t.Any:
+        """TODO: Implement this function"""
+        """TODO: Implement this function"""
+        try:
+            return super().on_json_loading_failed(e)
+        except BadRequest as ebr:
+            if current_app and current_app.debug:
+                raise
 
-        return None
-
+            raise BadRequest() from ebr
     @property
     def blueprint(self) -> str | None:
         """The registered name of the current blueprint.
