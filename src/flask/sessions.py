@@ -260,7 +260,7 @@ class SessionInterface:
             session.permanent and app.config["SESSION_REFRESH_EACH_REQUEST"]
         )
 
-    def open_session(self, app: Flask, request: Request) -> SessionMixin | None:
+    def open_session(self, app: Flask, request: Request) ->(SessionMixin | None):
         """This is called at the beginning of each request, after
         pushing the request context, before matching the URL.
 
