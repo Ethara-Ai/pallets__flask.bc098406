@@ -48,9 +48,11 @@ def get_load_dotenv(default: bool = True) -> bool:
 
 
 @t.overload
-def stream_with_context(
-    generator_or_function: t.Iterator[t.AnyStr],
-) -> t.Iterator[t.AnyStr]: ...
+def stream_with_context(generator_or_function: t.Iterator[t.AnyStr]
+    ) ->t.Iterator[t.AnyStr]:
+    ...
+    """TODO: Implement this function"""
+    pass
 
 
 @t.overload
