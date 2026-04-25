@@ -114,9 +114,8 @@ class _AppCtxGlobals:
         return object.__repr__(self)
 
 
-def after_this_request(
-    f: ft.AfterRequestCallable[t.Any],
-) -> ft.AfterRequestCallable[t.Any]:
+def after_this_request(f: ft.AfterRequestCallable[t.Any]
+    ) ->ft.AfterRequestCallable[t.Any]:
     """Executes a function after this request.  This is useful to modify
     response objects.  The function is passed the response object and has
     to return the same or a new one.
