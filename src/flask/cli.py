@@ -1004,7 +1004,7 @@ run_command.params.insert(0, _debug_option)
 
 @click.command("shell", short_help="Run a shell in the app context.")
 @with_appcontext
-def shell_command() -> None:
+def shell_command() ->None:
     """Run an interactive Python shell in the context of a given
     Flask application.  The application will populate the default
     namespace of this shell according to its configuration.
@@ -1030,23 +1030,10 @@ def shell_command() -> None:
 
     ctx.update(current_app.make_shell_context())
 
-    # Site, customize, or startup script can set a hook to call when
-    # entering interactive mode. The default one sets up readline with
-    # tab and history completion.
-    interactive_hook = getattr(sys, "__interactivehook__", None)
-
-    if interactive_hook is not None:
-        try:
-            import readline
-            from rlcompleter import Completer
-        except ImportError:
-            pass
-        else:
-            # rlcompleter uses __main__.__dict__ by default, which is
-            # flask.__main__. Use the shell context instead.
-            readline.set_completer(Completer(ctx).complete)
-
-        interactive_hook()
+    # Site, customize, etc. have already been loaded. This hides the
+    # "Type exit() or Ctrl-D (i.e. EOF) to exit" message if Python was
+    # started with the -i flag.
+    sys.__interactivehook__()
 
     code.interact(banner=banner, local=ctx)
 
