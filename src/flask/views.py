@@ -44,38 +44,12 @@ class View:
     Set :attr:`init_every_request` to ``False`` for efficiency, unless
     you need to store request-global data on ``self``.
     """
-
-    #: The methods this view is registered for. Uses the same default
-    #: (``["GET", "HEAD", "OPTIONS"]``) as ``route`` and
-    #: ``add_url_rule`` by default.
     methods: t.ClassVar[t.Collection[str] | None] = None
-
-    #: Control whether the ``OPTIONS`` method is handled automatically.
-    #: Uses the same default (``True``) as ``route`` and
-    #: ``add_url_rule`` by default.
     provide_automatic_options: t.ClassVar[bool | None] = None
-
-    #: A list of decorators to apply, in order, to the generated view
-    #: function. Remember that ``@decorator`` syntax is applied bottom
-    #: to top, so the first decorator in the list would be the bottom
-    #: decorator.
-    #:
-    #: .. versionadded:: 0.8
     decorators: t.ClassVar[list[t.Callable[..., t.Any]]] = []
-
-    #: Create a new instance of this view class for every request by
-    #: default. If a view subclass sets this to ``False``, the same
-    #: instance is used for every request.
-    #:
-    #: A single instance is more efficient, especially if complex setup
-    #: is done during init. However, storing data on ``self`` is no
-    #: longer safe across requests, and :data:`~flask.g` should be used
-    #: instead.
-    #:
-    #: .. versionadded:: 2.2
     init_every_request: t.ClassVar[bool] = True
 
-    def dispatch_request(self) -> ft.ResponseReturnValue:
+    def dispatch_request(self) ->ft.ResponseReturnValue:
         """The actual view function behavior. Subclasses must override
         this and return a valid response. Any variables from the URL
         rule are passed as keyword arguments.
@@ -83,9 +57,8 @@ class View:
         raise NotImplementedError()
 
     @classmethod
-    def as_view(
-        cls, name: str, *class_args: t.Any, **class_kwargs: t.Any
-    ) -> ft.RouteCallable:
+    def as_view(cls, name: str, *class_args: t.Any, **class_kwargs: t.Any
+        ) ->ft.RouteCallable:
         """Convert the class into a view function that can be registered
         for a route.
 
@@ -102,7 +75,6 @@ class View:
             Added the ``init_every_request`` class attribute.
         """
         if cls.init_every_request:
-
             def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
                 self = view.view_class(  # type: ignore[attr-defined]
                     *class_args, **class_kwargs
