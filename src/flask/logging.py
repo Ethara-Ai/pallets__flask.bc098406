@@ -13,7 +13,7 @@ if t.TYPE_CHECKING:  # pragma: no cover
 
 
 @LocalProxy
-def wsgi_errors_stream() -> t.TextIO:
+def wsgi_errors_stream() ->t.TextIO:
     """Find the most appropriate error stream for the application. If a request
     is active, log to ``wsgi.errors``, otherwise use ``sys.stderr``.
 
