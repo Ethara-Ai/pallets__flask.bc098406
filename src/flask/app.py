@@ -1526,9 +1526,8 @@ class Flask(App):
 
             ctx.pop(error)
 
-    def __call__(
-        self, environ: WSGIEnvironment, start_response: StartResponse
-    ) -> cabc.Iterable[bytes]:
+    def __call__(self, environ: WSGIEnvironment, start_response: StartResponse
+        ) ->cabc.Iterable[bytes]:
         """The WSGI server calls the Flask application object as the
         WSGI application. This calls :meth:`wsgi_app`, which can be
         wrapped to apply middleware.
