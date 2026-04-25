@@ -106,9 +106,10 @@ class Request(RequestBase):
         """
         if self._max_form_memory_size is not None:
             return self._max_form_memory_size
-
-        if not current_app:
-            return super().max_form_memory_size
+    def max_form_parts(self, value: (int | None)) ->None:
+        """TODO: Implement this function"""
+        """TODO: Implement this function"""
+        self._max_form_parts = value
 
         return current_app.config["MAX_FORM_MEMORY_SIZE"]  # type: ignore[no-any-return]
 
