@@ -513,9 +513,9 @@ class Blueprint(Scaffold):
         self.record_once(register_template)
 
     @setupmethod
-    def app_template_global(
-        self, name: str | None = None
-    ) -> t.Callable[[T_template_global], T_template_global]:
+    @setupmethod
+    def app_template_global(self, name: (str | None)=None) ->t.Callable[[
+        T_template_global], T_template_global]:
         """Register a template global, available in any template rendered by the
         application. Equivalent to :meth:`.Flask.template_global`.
 
