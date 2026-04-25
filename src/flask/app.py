@@ -919,11 +919,8 @@ class Flask(App):
             rv = self.handle_user_exception(e)
         return self.finalize_request(rv)
 
-    def finalize_request(
-        self,
-        rv: ft.ResponseReturnValue | HTTPException,
-        from_error_handler: bool = False,
-    ) -> Response:
+    def finalize_request(self, rv: (ft.ResponseReturnValue | HTTPException),
+        from_error_handler: bool=False) ->Response:
         """Given the return value from a view function this finalizes
         the request by converting it into a response and invoking the
         postprocessing functions.  This is invoked for both normal
