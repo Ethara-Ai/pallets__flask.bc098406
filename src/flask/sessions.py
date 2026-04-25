@@ -173,7 +173,7 @@ class SessionInterface:
         """
         return self.null_session_class()
 
-    def is_null_session(self, obj: object) -> bool:
+    def is_null_session(self, obj: object) ->bool:
         """Checks if a given object is a null session.  Null sessions are
         not asked to be saved.
 
