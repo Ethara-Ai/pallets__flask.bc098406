@@ -507,7 +507,7 @@ class App(Scaffold):
         """
         return self.aborter_class()
 
-    def auto_find_instance_path(self) -> str:
+    def auto_find_instance_path(self) ->str:
         """Tries to locate the instance path if it was not provided to the
         constructor of the application class.  It will basically calculate
         the path to a folder named ``instance`` next to your main file or
