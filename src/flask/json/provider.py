@@ -38,7 +38,7 @@ class JSONProvider:
     def __init__(self, app: App) -> None:
         self._app: App = weakref.proxy(app)
 
-    def dumps(self, obj: t.Any, **kwargs: t.Any) -> str:
+    def dumps(self, obj: t.Any, **kwargs: t.Any) ->str:
         """Serialize data as JSON.
 
         :param obj: The data to serialize.
