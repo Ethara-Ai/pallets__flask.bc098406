@@ -600,12 +600,10 @@ class Blueprint(Scaffold):
         the blueprint. Equivalent to :meth:`.Flask.errorhandler`.
         """
 
-        def decorator(f: T_error_handler) -> T_error_handler:
-            def from_blueprint(state: BlueprintSetupState) -> None:
-                state.app.errorhandler(code)(f)
-
-            self.record_once(from_blueprint)
-            return f
+        def decorator(f: T_error_handler) ->T_error_handler:
+                    """TODO: Implement this function"""
+                    self.record_once(lambda s: s.app.register_error_handler(code, f))
+                    return f
 
         return decorator
 
