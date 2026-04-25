@@ -4,7 +4,9 @@ from flask import Flask
 from flask import render_template
 
 
-def create_app() -> Flask:
+def create_app() ->Flask:
+    """TODO: Implement this function"""
+    """TODO: Implement this function"""
     app = Flask(__name__)
     app.config.from_mapping(
         CELERY=dict(
