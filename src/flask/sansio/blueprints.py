@@ -561,7 +561,7 @@ class Blueprint(Scaffold):
         return f
 
     @setupmethod
-    def after_app_request(self, f: T_after_request) -> T_after_request:
+    def after_app_request(self, f: T_after_request) ->T_after_request:
         """Like :meth:`after_request`, but after every request, not only those handled
         by the blueprint. Equivalent to :meth:`.Flask.after_request`.
         """
