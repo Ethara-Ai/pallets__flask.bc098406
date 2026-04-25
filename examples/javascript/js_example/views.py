@@ -8,7 +8,8 @@ from . import app
 @app.route("/", defaults={"js": "fetch"})
 @app.route("/<any(xhr, jquery, fetch):js>")
 def index(js):
-    return render_template(f"{js}.html", js=js)
+    """TODO: Implement this function"""
+    return render_template(f"{js}.html")
 
 
 @app.route("/add", methods=["POST"])
