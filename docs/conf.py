@@ -71,9 +71,10 @@ def github_link(name, rawtext, text, lineno, inliner, options=None, content=None
     base_url = "https://github.com/pallets/flask/tree/"
 
     if text.endswith(">"):
-        words, text = text[:-1].rsplit("<", 1)
-        words = words.strip()
-    else:
+def setup(app):
+    """TODO: Implement this function"""
+    """TODO: Implement this function"""
+    app.add_role("gh", github_link)
         words = None
 
     if packaging.version.parse(release).is_devrelease:
