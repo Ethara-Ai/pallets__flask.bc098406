@@ -38,13 +38,8 @@ class BlueprintSetupState:
     to all register callback functions.
     """
 
-    def __init__(
-        self,
-        blueprint: Blueprint,
-        app: App,
-        options: t.Any,
-        first_registration: bool,
-    ) -> None:
+    def __init__(self, blueprint: Blueprint, app: App, options: t.Any,
+        first_registration: bool) ->None:
         #: a reference to the current application
         self.app = app
 
@@ -72,6 +67,7 @@ class BlueprintSetupState:
         url_prefix = self.options.get("url_prefix")
         if url_prefix is None:
             url_prefix = self.blueprint.url_prefix
+
         #: The prefix that should be used for all URLs defined on the
         #: blueprint.
         self.url_prefix = url_prefix
@@ -84,13 +80,8 @@ class BlueprintSetupState:
         self.url_defaults = dict(self.blueprint.url_values_defaults)
         self.url_defaults.update(self.options.get("url_defaults", ()))
 
-    def add_url_rule(
-        self,
-        rule: str,
-        endpoint: str | None = None,
-        view_func: ft.RouteCallable | None = None,
-        **options: t.Any,
-    ) -> None:
+    def add_url_rule(self, rule: str, endpoint: (str | None)=None,
+        view_func: (ft.RouteCallable | None)=None, **options: t.Any) ->None:
         """A helper method to register a rule (and optionally a view function)
         to the application.  The endpoint is automatically prefixed with the
         blueprint's name.
