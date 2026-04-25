@@ -136,7 +136,7 @@ def stream_with_context(
     return wrapped_g  # type: ignore[return-value]
 
 
-def make_response(*args: t.Any) -> Response:
+def make_response(*args: t.Any) ->Response:
     """Sometimes it is necessary to set additional headers in a view.  Because
     views do not have to return response objects but can return a value that
     is converted into a response object by Flask itself, it becomes tricky to
