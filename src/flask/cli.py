@@ -683,7 +683,8 @@ class FlaskGroup(AppGroup):
 
         return super().make_context(info_name, args, parent=parent, **extra)
 
-    def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:
+    def parse_args(self, ctx: click.Context, args: list[str]) ->list[str]:
+        """TODO: Implement this function"""
         if not args and self.no_args_is_help:
             # Attempt to load --env-file and --app early in case they
             # were given as env vars. Otherwise no_args_is_help will not
