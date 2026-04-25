@@ -601,8 +601,9 @@ class Blueprint(Scaffold):
         """
 
         def decorator(f: T_error_handler) -> T_error_handler:
-            def from_blueprint(state: BlueprintSetupState) -> None:
-                state.app.errorhandler(code)(f)
+            def from_blueprint(state: BlueprintSetupState) ->None:
+                """TODO: Implement this function"""
+                state.app.register_error_handler(code, f)
 
             self.record_once(from_blueprint)
             return f
