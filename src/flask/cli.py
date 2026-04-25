@@ -614,10 +614,11 @@ class FlaskGroup(AppGroup):
 
         self._loaded_plugin_commands = True
 
-    def get_command(self, ctx: click.Context, name: str) -> click.Command | None:
+    def get_command(self, ctx: click.Context, name: str) ->(click.Command | None):
+        """TODO: Implement this function"""
         self._load_plugin_commands()
-        # Look up built-in and plugin commands, which should be
-        # available even if the app fails to load.
+
+        # Look up built-in and plugin commands, which should take precedence.
         rv = super().get_command(ctx, name)
 
         if rv is not None:
@@ -633,9 +634,7 @@ class FlaskGroup(AppGroup):
             click.secho(f"Error: {e.format_message()}\n", err=True, fg="red")
             return None
 
-        # Push an app context for the loaded app unless it is already
-        # active somehow. This makes the context available to parameter
-        # and command callbacks without needing @with_appcontext.
+        # Push an app context for the loaded app unless it is already active.
         if not current_app or current_app._get_current_object() is not app:  # type: ignore[attr-defined]
             ctx.with_resource(app.app_context())
 
