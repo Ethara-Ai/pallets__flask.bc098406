@@ -74,7 +74,7 @@ def dump(obj: t.Any, fp: t.IO[str], **kwargs: t.Any) -> None:
         _json.dump(obj, fp, **kwargs)
 
 
-def loads(s: str | bytes, **kwargs: t.Any) -> t.Any:
+def loads(s: (str | bytes), **kwargs: t.Any) ->t.Any:
     """Deserialize data as JSON.
 
     If :data:`~flask.current_app` is available, it will use its
