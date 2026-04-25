@@ -108,8 +108,9 @@ class DispatchingJinjaLoader(BaseLoader):
             if loader is not None:
                 yield blueprint, loader
 
-    def list_templates(self) -> list[str]:
+    def list_templates(self) ->list[str]:
         result = set()
+
         loader = self.app.jinja_loader
         if loader is not None:
             result.update(loader.list_templates())
