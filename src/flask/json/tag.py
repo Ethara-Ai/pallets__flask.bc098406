@@ -79,7 +79,7 @@ class JSONTag:
         The tag will be added later."""
         raise NotImplementedError
 
-    def to_python(self, value: t.Any) -> t.Any:
+    def to_python(self, value: t.Any) ->t.Any:
         """Convert the JSON representation back to the correct type. The tag
         will already be removed."""
         raise NotImplementedError
