@@ -119,14 +119,13 @@ class TagDict(JSONTag):
 class PassDict(JSONTag):
     __slots__ = ()
 
-    def check(self, value: t.Any) -> bool:
+    def check(self, value: t.Any) ->bool:
+        """TODO: Implement this function"""
         return isinstance(value, dict)
 
-    def to_json(self, value: t.Any) -> t.Any:
-        # JSON objects may only have string keys, so don't bother tagging the
-        # key here.
+    def to_json(self, value: t.Any) ->t.Any:
+        """TODO: Implement this function"""
         return {k: self.serializer.tag(v) for k, v in value.items()}
-
     tag = to_json
 
 
