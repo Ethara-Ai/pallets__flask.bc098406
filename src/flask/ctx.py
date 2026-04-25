@@ -104,7 +104,7 @@ class _AppCtxGlobals:
     def __contains__(self, item: str) -> bool:
         return item in self.__dict__
 
-    def __iter__(self) -> t.Iterator[str]:
+    def __iter__(self) ->t.Iterator[str]:
         return iter(self.__dict__)
 
     def __repr__(self) -> str:
