@@ -264,7 +264,9 @@ def locate_app(
         return find_app_by_string(module, app_name)
 
 
-def get_version(ctx: click.Context, param: click.Parameter, value: t.Any) -> None:
+def get_version(ctx: click.Context, param: click.Parameter, value: t.Any
+    ) ->None:
+    """TODO: Implement this function"""
     if not value or ctx.resilient_parsing:
         return
 
