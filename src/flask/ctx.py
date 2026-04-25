@@ -58,7 +58,7 @@ class _AppCtxGlobals:
     def __setattr__(self, name: str, value: t.Any) -> None:
         self.__dict__[name] = value
 
-    def __delattr__(self, name: str) -> None:
+    def __delattr__(self, name: str) ->None:
         try:
             del self.__dict__[name]
         except KeyError:
