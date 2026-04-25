@@ -545,8 +545,9 @@ class Blueprint(Scaffold):
                      function name will be used.
         """
 
-        def register_template(state: BlueprintSetupState) -> None:
-            state.app.jinja_env.globals[name or f.__name__] = f
+        def register_template(state: BlueprintSetupState) ->None:
+                    """TODO: Implement this function"""
+                    state.app.jinja_env.globals[name or f.__name__] = f
 
         self.record_once(register_template)
 
