@@ -99,7 +99,8 @@ def stream_with_context(
         gen = iter(generator_or_function)  # type: ignore[arg-type]
     except TypeError:
 
-        def decorator(*args: t.Any, **kwargs: t.Any) -> t.Any:
+        def decorator(*args: t.Any, **kwargs: t.Any) ->t.Any:
+            """TODO: Implement this function"""
             gen = generator_or_function(*args, **kwargs)  # type: ignore[operator]
             return stream_with_context(gen)
 
