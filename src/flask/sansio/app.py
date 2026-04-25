@@ -683,9 +683,8 @@ class App(Scaffold):
         return decorator
 
     @setupmethod
-    def add_template_filter(
-        self, f: ft.TemplateFilterCallable, name: str | None = None
-    ) -> None:
+    def add_template_filter(self, f: ft.TemplateFilterCallable, name: (str |
+        None)=None) ->None:
         """Register a custom template filter.  Works exactly like the
         :meth:`template_filter` decorator.
 
