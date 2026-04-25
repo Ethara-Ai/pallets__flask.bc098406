@@ -226,7 +226,7 @@ class SessionInterface:
         """
         return app.config["SESSION_COOKIE_SAMESITE"]  # type: ignore[no-any-return]
 
-    def get_cookie_partitioned(self, app: Flask) -> bool:
+    def get_cookie_partitioned(self, app: Flask) ->bool:
         """Returns True if the cookie should be partitioned. By default, uses
         the value of :data:`SESSION_COOKIE_PARTITIONED`.
 
