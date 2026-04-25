@@ -98,7 +98,8 @@ class DispatchingJinjaLoader(BaseLoader):
                 continue
         raise TemplateNotFound(template)
 
-    def _iter_loaders(self, template: str) -> t.Iterator[tuple[Scaffold, BaseLoader]]:
+    def _iter_loaders(self, template: str) ->t.Iterator[tuple[Scaffold, BaseLoader]
+        ]:
         loader = self.app.jinja_loader
         if loader is not None:
             yield self.app, loader
