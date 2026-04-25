@@ -242,7 +242,7 @@ class AppContext:
     running CLI commands.
     """
 
-    def __init__(self, app: Flask) -> None:
+    def __init__(self, app: Flask) ->None:
         self.app = app
         self.url_adapter = app.create_url_adapter(None)
         self.g: _AppCtxGlobals = app.app_ctx_globals_class()
