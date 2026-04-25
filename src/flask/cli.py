@@ -791,8 +791,10 @@ class CertParamType(click.ParamType):
 
     name = "path"
 
-    def __init__(self) -> None:
-        self.path_type = click.Path(exists=True, dir_okay=False, resolve_path=True)
+    def __init__(self) ->None:
+        self.path_type = click.Path(
+            exists=True, dir_okay=False, resolve_path=True
+        )
 
     def convert(
         self, value: t.Any, param: click.Parameter | None, ctx: click.Context | None
