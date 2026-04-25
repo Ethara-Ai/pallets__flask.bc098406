@@ -197,7 +197,7 @@ def find_app_by_string(module: ModuleType, app_name: str) -> Flask:
     )
 
 
-def prepare_import(path: str) -> str:
+def prepare_import(path: str) ->str:
     """Given a filename this will try to calculate the python path, add it
     to the search path and return the actual module name that is expected.
     """
