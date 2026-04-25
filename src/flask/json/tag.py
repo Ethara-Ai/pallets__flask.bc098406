@@ -294,7 +294,7 @@ class TaggedJSONSerializer:
 
         return value
 
-    def untag(self, value: dict[str, t.Any]) -> t.Any:
+    def untag(self, value: dict[str, t.Any]) ->t.Any:
         """Convert a tagged representation back to the original type."""
         if len(value) != 1:
             return value
