@@ -65,10 +65,10 @@ html_show_sourcelink = False
 # Local Extensions -----------------------------------------------------
 
 
-def github_link(name, rawtext, text, lineno, inliner, options=None, content=None):
-    app = inliner.document.settings.env.app
-    release = app.config.release
-    base_url = "https://github.com/pallets/flask/tree/"
+def github_link(name, rawtext, text, lineno, inliner, options=None, content
+    =None):
+    """Link to a file or directory on GitHub."""
+    base_url = "https://github.com/pallets/flask/blob/"
 
     if text.endswith(">"):
         words, text = text[:-1].rsplit("<", 1)
