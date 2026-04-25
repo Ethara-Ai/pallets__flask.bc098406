@@ -105,7 +105,7 @@ def loads(s: str | bytes, **kwargs: t.Any) -> t.Any:
     return _json.loads(s, **kwargs)
 
 
-def load(fp: t.IO[t.AnyStr], **kwargs: t.Any) -> t.Any:
+def load(fp: t.IO[t.AnyStr], **kwargs: t.Any) ->t.Any:
     """Deserialize data as JSON read from a file.
 
     If :data:`~flask.current_app` is available, it will use its
