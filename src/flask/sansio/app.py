@@ -440,7 +440,7 @@ class App(Scaffold):
         return self.import_name
 
     @cached_property
-    def logger(self) -> logging.Logger:
+    def logger(self) ->logging.Logger:
         """A standard Python :class:`~logging.Logger` for the app, with
         the same name as :attr:`name`.
 
