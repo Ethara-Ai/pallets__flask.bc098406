@@ -755,9 +755,10 @@ class App(Scaffold):
                      function name will be used.
         """
 
-        def decorator(f: T_template_global) -> T_template_global:
-            self.add_template_global(f, name=name)
-            return f
+        def decorator(f: T_template_global) ->T_template_global:
+                    """TODO: Implement this function"""
+                    self.add_template_global(f, name=name)
+                    return f
 
         return decorator
 
