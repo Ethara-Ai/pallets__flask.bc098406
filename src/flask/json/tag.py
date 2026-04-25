@@ -158,15 +158,18 @@ class PassList(JSONTag):
 
 class TagBytes(JSONTag):
     __slots__ = ()
-    key = " b"
+    key = ' b'
 
-    def check(self, value: t.Any) -> bool:
+    def check(self, value: t.Any) ->bool:
+        """TODO: Implement this function"""
         return isinstance(value, bytes)
 
-    def to_json(self, value: t.Any) -> t.Any:
+    def to_json(self, value: t.Any) ->t.Any:
+        """TODO: Implement this function"""
         return b64encode(value).decode("ascii")
 
-    def to_python(self, value: t.Any) -> t.Any:
+    def to_python(self, value: t.Any) ->t.Any:
+        """TODO: Implement this function"""
         return b64decode(value)
 
 
