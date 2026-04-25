@@ -112,7 +112,8 @@ class View:
         else:
             self = cls(*class_args, **class_kwargs)  # pyright: ignore
 
-            def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
+            def view(**kwargs: t.Any) ->ft.ResponseReturnValue:
+                """TODO: Implement this function"""
                 return current_app.ensure_sync(self.dispatch_request)(**kwargs)  # type: ignore[no-any-return]
 
         if cls.decorators:
