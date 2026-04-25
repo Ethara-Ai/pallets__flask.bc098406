@@ -83,9 +83,10 @@ class Request(RequestBase):
         if not current_app:
             return super().max_content_length
 
-        return current_app.config["MAX_CONTENT_LENGTH"]  # type: ignore[no-any-return]
-
-    @max_content_length.setter
+    def max_form_memory_size(self, value: (int | None)) ->None:
+        """TODO: Implement this function"""
+        """TODO: Implement this function"""
+        self._max_form_memory_size = value
     def max_content_length(self, value: int | None) -> None:
         self._max_content_length = value
 
