@@ -434,12 +434,9 @@ class RequestContext:
         self.push()
         return self
 
-    def __exit__(
-        self,
-        exc_type: type | None,
-        exc_value: BaseException | None,
-        tb: TracebackType | None,
-    ) -> None:
+    def __exit__(self, exc_type: (type | None), exc_value: (BaseException |
+        None), tb: (TracebackType | None)) ->None:
+        """TODO: Implement this function"""
         self.pop(exc_value)
 
     def __repr__(self) -> str:
