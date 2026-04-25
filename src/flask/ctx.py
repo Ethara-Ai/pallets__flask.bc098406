@@ -64,7 +64,7 @@ class _AppCtxGlobals:
         except KeyError:
             raise AttributeError(name) from None
 
-    def get(self, name: str, default: t.Any | None = None) -> t.Any:
+    def get(self, name: str, default: (t.Any | None)=None) ->t.Any:
         """Get an attribute by name, or a default value. Like
         :meth:`dict.get`.
 
