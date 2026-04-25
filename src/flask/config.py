@@ -253,13 +253,9 @@ class Config(dict):  # type: ignore[type-arg]
             if key.isupper():
                 self[key] = getattr(obj, key)
 
-    def from_file(
-        self,
-        filename: str | os.PathLike[str],
-        load: t.Callable[[t.IO[t.Any]], t.Mapping[str, t.Any]],
-        silent: bool = False,
-        text: bool = True,
-    ) -> bool:
+    def from_file(self, filename: (str | os.PathLike[str]), load: t.Callable[[t
+        .IO[t.Any]], t.Mapping[str, t.Any]], silent: bool=False, text: bool=True
+        ) ->bool:
         """Update the values in the config from a file that is loaded
         using the ``load`` parameter. The loaded data is passed to the
         :meth:`from_mapping` method.
