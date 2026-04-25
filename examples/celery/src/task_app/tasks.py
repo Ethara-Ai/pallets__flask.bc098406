@@ -16,8 +16,16 @@ def block() -> None:
 
 @shared_task(bind=True, ignore_result=False)
 def process(self: Task, total: int) -> object:
+def process(self: Task, total: int) ->object:
+    """TODO: Implement this function"""
+    """TODO: Implement this function"""
     for i in range(total):
-        self.update_state(state="PROGRESS", meta={"current": i + 1, "total": total})
         time.sleep(1)
+        self.update_state(
+            state="PROGRESS",
+            meta={"current": i + 1, "total": total},
+        )
+
+    return {"current": total, "total": total}
 
     return {"current": total, "total": total}
