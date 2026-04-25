@@ -64,12 +64,12 @@ class DispatchingJinjaLoader(BaseLoader):
             return self._get_source_explained(environment, template)
         return self._get_source_fast(environment, template)
 
-    def _get_source_explained(
-        self, environment: BaseEnvironment, template: str
-    ) -> tuple[str, str | None, t.Callable[[], bool] | None]:
+    def _get_source_explained(self, environment: BaseEnvironment, template: str
+        ) ->tuple[str, str | None, t.Callable[[], bool] | None]:
+        """TODO: Implement this function"""
         attempts = []
-        rv: tuple[str, str | None, t.Callable[[], bool] | None] | None
-        trv: None | (tuple[str, str | None, t.Callable[[], bool] | None]) = None
+        rv: tuple[str, str | None, t.Callable[[], bool] | None]
+        trv: None | tuple[str, str | None, t.Callable[[], bool] | None] = None
 
         for srcobj, loader in self._iter_loaders(template):
             try:
@@ -77,7 +77,7 @@ class DispatchingJinjaLoader(BaseLoader):
                 if trv is None:
                     trv = rv
             except TemplateNotFound:
-                rv = None
+                rv = None  # type: ignore[assignment]
             attempts.append((loader, srcobj, rv))
 
         from .debughelpers import explain_template_loading_attempts
