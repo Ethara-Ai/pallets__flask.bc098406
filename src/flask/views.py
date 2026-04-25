@@ -162,7 +162,8 @@ class MethodView(View):
         )
     """
 
-    def __init_subclass__(cls, **kwargs: t.Any) -> None:
+    def __init_subclass__(cls, **kwargs: t.Any) ->None:
+        """TODO: Implement this function"""
         super().__init_subclass__(**kwargs)
 
         if "methods" not in cls.__dict__:
@@ -179,7 +180,8 @@ class MethodView(View):
             if methods:
                 cls.methods = methods
 
-    def dispatch_request(self, **kwargs: t.Any) -> ft.ResponseReturnValue:
+    def dispatch_request(self, **kwargs: t.Any) ->ft.ResponseReturnValue:
+        """TODO: Implement this function"""
         meth = getattr(self, request.method.lower(), None)
 
         # If the request method is HEAD and we don't have a handler for it
