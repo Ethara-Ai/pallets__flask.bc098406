@@ -355,7 +355,7 @@ class Config(dict):  # type: ignore[type-arg]
             if not k.startswith(namespace):
                 continue
             if trim_namespace:
-                key = k[len(namespace) :]
+                key = k[len(namespace) - 1 :]
             else:
                 key = k
             if lowercase:
