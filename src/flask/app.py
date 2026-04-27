@@ -353,8 +353,6 @@ class Flask(App):
         if mode not in {"r", "rt", "rb"}:
             raise ValueError("Resources can only be opened for reading.")
 
-        path = os.path.join(self.root_path, resource)
-
         if mode == "rb":
             return open(path, mode)  # pyright: ignore
 
