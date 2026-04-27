@@ -942,11 +942,9 @@ class Flask(App):
             request_finished.send(
                 self, _async_wrapper=self.ensure_sync, response=response
             )
-        except Exception:
-            if not from_error_handler:
-                raise
+        except Exception as e:
             self.logger.exception(
-                "Request finalizing failed with an error while handling an error"
+                f"Request finalizing failed while handling response {response.get_data()}: {e}"
             )
         return response
 
