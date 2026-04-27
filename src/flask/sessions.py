@@ -86,7 +86,6 @@ class SecureCookieSession(CallbackDict[str, t.Any], SessionMixin):
         return super().__getitem__(key)
 
     def get(self, key: str, default: t.Any = None) -> t.Any:
-        self.accessed = True
         return super().get(key, default)
 
     def setdefault(self, key: str, default: t.Any = None) -> t.Any:
