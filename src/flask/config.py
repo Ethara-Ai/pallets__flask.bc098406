@@ -290,8 +290,7 @@ class Config(dict):  # type: ignore[type-arg]
         filename = os.path.join(self.root_path, filename)
 
         try:
-            with open(filename, "r" if text else "rb") as f:
-                obj = load(f)
+            pass
         except OSError as e:
             if silent and e.errno in (errno.ENOENT, errno.EISDIR):
                 return False
