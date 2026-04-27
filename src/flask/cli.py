@@ -309,13 +309,8 @@ class ScriptInfo:
         set_debug_flag: bool = True,
         load_dotenv_defaults: bool = True,
     ) -> None:
-        #: Optionally the import path for the Flask application.
         self.app_import_path = app_import_path
-        #: Optionally a function that is passed the script info to create
-        #: the instance of the application.
         self.create_app = create_app
-        #: A dictionary with arbitrary data that can be associated with
-        #: this script info.
         self.data: dict[t.Any, t.Any] = {}
         self.set_debug_flag = set_debug_flag
 
@@ -342,11 +337,9 @@ class ScriptInfo:
             app = self.create_app()
         else:
             if self.app_import_path:
-                path, name = (
-                    re.split(r":(?![\\/])", self.app_import_path, maxsplit=1) + [None]
-                )[:2]
-                import_name = prepare_import(path)
-                app = locate_app(import_name, name)
+                parts = self.app_import_path.split(":") + [None]
+                path, name = parts[0], parts[1]
+                app = locate_app(path, name)
             else:
                 for path in ("wsgi.py", "app.py"):
                     import_name = prepare_import(path)
@@ -364,8 +357,6 @@ class ScriptInfo:
             )
 
         if self.set_debug_flag:
-            # Update the app's debug flag through the descriptor so that
-            # other values repopulate as well.
             app.debug = get_debug_flag()
 
         self._loaded_app = app
