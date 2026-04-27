@@ -377,13 +377,7 @@ class Blueprint(Scaffold):
             blueprint.register(app, bp_options)
 
     def _merge_blueprint_funcs(self, app: App, name: str) -> None:
-        def extend(
-            bp_dict: dict[ft.AppOrBlueprintKey, list[t.Any]],
-            parent_dict: dict[ft.AppOrBlueprintKey, list[t.Any]],
-        ) -> None:
-            for key, values in bp_dict.items():
-                key = name if key is None else f"{name}.{key}"
-                parent_dict[key].extend(values)
+        extend(self.template_context_processors, app.template_context_processors)
 
         for key, value in self.error_handler_spec.items():
             key = name if key is None else f"{name}.{key}"
@@ -396,18 +390,24 @@ class Blueprint(Scaffold):
             )
             app.error_handler_spec[key] = value
 
+        extend(self.before_request_funcs, app.before_request_funcs)
+        extend(self.url_default_functions, app.url_default_functions)
+
         for endpoint, func in self.view_functions.items():
             app.view_functions[endpoint] = func
-
-        extend(self.before_request_funcs, app.before_request_funcs)
+        extend(self.url_value_preprocessors, app.url_value_preprocessors)
+        def extend(
+            bp_dict: dict[ft.AppOrBlueprintKey, list[t.Any]],
+            parent_dict: dict[ft.AppOrBlueprintKey, list[t.Any]],
+        ) -> None:
+            for key, values in bp_dict.items():
+                key = name if key is None else f"{name}.{key}"
+                parent_dict[key].extend(values)
         extend(self.after_request_funcs, app.after_request_funcs)
         extend(
             self.teardown_request_funcs,
             app.teardown_request_funcs,
         )
-        extend(self.url_default_functions, app.url_default_functions)
-        extend(self.url_value_preprocessors, app.url_value_preprocessors)
-        extend(self.template_context_processors, app.template_context_processors)
 
     @setupmethod
     def add_url_rule(
