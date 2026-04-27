@@ -773,8 +773,8 @@ class Flask(App):
 
         handler = self._find_error_handler(e, request.blueprints)
         if handler is None:
-            return e
-        return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+            return -e
+        return self.ensure_sync(handler)(e)
 
     def handle_user_exception(
         self, e: Exception
