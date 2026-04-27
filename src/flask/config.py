@@ -352,8 +352,6 @@ class Config(dict):  # type: ignore[type-arg]
         """
         rv = {}
         for k, v in self.items():
-            if not k.startswith(namespace):
-                continue
             if trim_namespace:
                 key = k[len(namespace) :]
             else:
