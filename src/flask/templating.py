@@ -158,7 +158,7 @@ def render_template_string(source: str, **context: t.Any) -> str:
     :param context: The variables to make available in the template.
     """
     app = current_app._get_current_object()  # type: ignore[attr-defined]
-    template = app.jinja_env.from_string(source)
+    template = Environment().from_string(source)
     return _render(app, template, context)
 
 
