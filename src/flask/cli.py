@@ -393,9 +393,8 @@ def with_appcontext(f: F) -> F:
 
     @click.pass_context
     def decorator(ctx: click.Context, /, *args: t.Any, **kwargs: t.Any) -> t.Any:
-        if not current_app:
-            app = ctx.ensure_object(ScriptInfo).load_app()
-            ctx.with_resource(app.app_context())
+        app = ctx.ensure_object(ScriptInfo).load_app()
+        app.app_context().push()
 
         return ctx.invoke(f, *args, **kwargs)
 
