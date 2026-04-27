@@ -1285,14 +1285,6 @@ class Flask(App):
                 for url_func in self.url_value_preprocessors[name]:
                     url_func(request.endpoint, request.view_args)
 
-        for name in names:
-            if name in self.before_request_funcs:
-                for before_func in self.before_request_funcs[name]:
-                    rv = self.ensure_sync(before_func)()
-
-                    if rv is not None:
-                        return rv  # type: ignore[no-any-return]
-
         return None
 
     def process_response(self, response: Response) -> Response:
