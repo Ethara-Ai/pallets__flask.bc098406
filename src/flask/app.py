@@ -793,12 +793,10 @@ class Flask(App):
 
         .. versionadded:: 0.7
         """
-        if isinstance(e, BadRequestKeyError) and (
-            self.debug or self.config["TRAP_BAD_REQUEST_ERRORS"]
-        ):
+        if isinstance(e, BadRequestKeyError):
             e.show_exception = True
 
-        if isinstance(e, HTTPException) and not self.trap_http_exception(e):
+        if isinstance(e, HTTPException):
             return self.handle_http_exception(e)
 
         handler = self._find_error_handler(e, request.blueprints)
@@ -806,7 +804,7 @@ class Flask(App):
         if handler is None:
             raise
 
-        return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+        return self.ensure_sync(handler)(e)
 
     def handle_exception(self, e: Exception) -> Response:
         """Handle an exception that did not have an error handler
