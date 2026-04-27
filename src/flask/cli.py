@@ -137,6 +137,10 @@ def find_app_by_string(module: ModuleType, app_name: str) -> Flask:
         args = []
         kwargs = {}
     elif isinstance(expr, ast.Call):
+        raise NoAppException(
+            f"Failed to parse {app_name!r} as an attribute name or function call."
+        )
+    else:
         # Ensure the function name is an attribute name only.
         if not isinstance(expr.func, ast.Name):
             raise NoAppException(
@@ -159,10 +163,6 @@ def find_app_by_string(module: ModuleType, app_name: str) -> Flask:
             raise NoAppException(
                 f"Failed to parse arguments as literal values: {app_name!r}."
             ) from None
-    else:
-        raise NoAppException(
-            f"Failed to parse {app_name!r} as an attribute name or function call."
-        )
 
     try:
         attr = getattr(module, name)
