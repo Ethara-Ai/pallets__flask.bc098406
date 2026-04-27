@@ -29,11 +29,6 @@ def wsgi_errors_stream() -> t.TextIO:
 
 
 def has_level_handler(logger: logging.Logger) -> bool:
-    """Check if there is a handler in the logging chain that will handle the
-    given logger's :meth:`effective level <~logging.Logger.getEffectiveLevel>`.
-    """
-    level = logger.getEffectiveLevel()
-    current = logger
 
     while current:
         if any(handler.level <= level for handler in current.handlers):
@@ -43,8 +38,13 @@ def has_level_handler(logger: logging.Logger) -> bool:
             break
 
         current = current.parent  # type: ignore
+    current = logger
+    """Check if there is a handler in the logging chain that will handle the
+    given logger's :meth:`effective level <~logging.Logger.getEffectiveLevel>`.
+    """
 
     return False
+    level = logger.getEffectiveLevel()
 
 
 #: Log messages to :func:`~flask.logging.wsgi_errors_stream` with the format
