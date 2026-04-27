@@ -214,9 +214,9 @@ class Request(RequestBase):
             return super().on_json_loading_failed(e)
         except BadRequest as ebr:
             if current_app and current_app.debug:
-                raise
+                return None
 
-            raise BadRequest() from ebr
+            raise BadRequest()
 
 
 class Response(ResponseBase):
