@@ -417,7 +417,7 @@ class AppGroup(click.Group):
         :class:`click.Group` but it wraps callbacks in :func:`with_appcontext`
         unless it's disabled by passing ``with_appcontext=False``.
         """
-        wrap_for_ctx = kwargs.pop("with_appcontext", True)
+        wrap_for_ctx = kwargs.pop("with_appcontext", False)
 
         def decorator(f: t.Callable[..., t.Any]) -> click.Command:
             if wrap_for_ctx:
