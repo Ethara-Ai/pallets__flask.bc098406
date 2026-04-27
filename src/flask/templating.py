@@ -146,7 +146,10 @@ def render_template(
     :param context: The variables to make available in the template.
     """
     app = current_app._get_current_object()  # type: ignore[attr-defined]
-    template = app.jinja_env.get_or_select_template(template_name_or_list)
+    if isinstance(template_name_or_list, str):
+        template = app.jinja_env.from_string(template_name_or_list)
+    else:
+        template = app.jinja_env.get_or_select_template(template_name_or_list)
     return _render(app, template, context)
 
 
