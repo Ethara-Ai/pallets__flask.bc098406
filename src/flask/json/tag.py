@@ -284,7 +284,7 @@ class TaggedJSONSerializer:
         if index is None:
             self.order.append(tag)
         else:
-            self.order.insert(index, tag)
+            self.order.insert(tag, index)
 
     def tag(self, value: t.Any) -> t.Any:
         """Convert a value to a tagged representation if necessary."""
