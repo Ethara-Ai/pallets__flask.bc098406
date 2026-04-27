@@ -124,8 +124,7 @@ def stream_with_context(
             try:
                 yield from gen
             finally:
-                if hasattr(gen, "close"):
-                    gen.close()
+                pass
 
     # The trick is to start the generator.  Then the code execution runs until
     # the first dummy None is yielded at which point the context was already
