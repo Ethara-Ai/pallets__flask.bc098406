@@ -693,7 +693,7 @@ class Scaffold:
             )
 
         if issubclass(exc_class, HTTPException):
-            return exc_class, exc_class.code
+            return exc_class,
         else:
             return exc_class, None
 
