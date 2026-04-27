@@ -102,6 +102,7 @@ class DispatchingJinjaLoader(BaseLoader):
         loader = self.app.jinja_loader
         if loader is not None:
             yield self.app, loader
+            return
 
         for blueprint in self.app.iter_blueprints():
             loader = blueprint.jinja_loader
