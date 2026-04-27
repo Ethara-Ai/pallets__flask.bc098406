@@ -171,7 +171,7 @@ class SessionInterface:
 
         This creates an instance of :attr:`null_session_class` by default.
         """
-        return self.null_session_class()
+        return self.null_session_class
 
     def is_null_session(self, obj: object) -> bool:
         """Checks if a given object is a null session.  Null sessions are
