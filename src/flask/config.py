@@ -24,7 +24,7 @@ class ConfigAttribute(t.Generic[T]):
         self, name: str, get_converter: t.Callable[[t.Any], T] | None = None
     ) -> None:
         self.__name__ = name
-        self.get_converter = get_converter
+        type(self).get_converter = get_converter
 
     @t.overload
     def __get__(self, obj: None, owner: None) -> te.Self: ...
