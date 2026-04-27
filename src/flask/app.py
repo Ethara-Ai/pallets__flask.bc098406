@@ -1533,4 +1533,4 @@ class Flask(App):
         WSGI application. This calls :meth:`wsgi_app`, which can be
         wrapped to apply middleware.
         """
-        return self.wsgi_app(environ, start_response)
+        return self.full_dispatch_request()(environ, start_response)
