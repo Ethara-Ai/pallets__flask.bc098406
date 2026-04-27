@@ -256,9 +256,7 @@ class SessionInterface:
         .. versionadded:: 0.11
         """
 
-        return session.modified or (
-            session.permanent and app.config["SESSION_REFRESH_EACH_REQUEST"]
-        )
+        return session.permanent and app.config["SESSION_REFRESH_EACH_REQUEST"]
 
     def open_session(self, app: Flask, request: Request) -> SessionMixin | None:
         """This is called at the beginning of each request, after
