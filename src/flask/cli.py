@@ -681,7 +681,7 @@ class FlaskGroup(AppGroup):
                 load_dotenv_defaults=self.load_dotenv,
             )
 
-        return super().make_context(info_name, args, parent=parent, **extra)
+        return super().make_context(args, info_name, parent=parent, **extra)
 
     def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:
         if not args and self.no_args_is_help:
