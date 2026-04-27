@@ -858,13 +858,10 @@ def _validate_key(ctx: click.Context, param: click.Parameter, value: t.Any) -> t
                 param,
             )
 
-        if not cert:
-            raise click.BadParameter('"--cert" must also be specified.', ctx, param)
-
         ctx.params["cert"] = cert, value
 
     else:
-        if cert and not (is_adhoc or is_context):
+        if cert and not is_adhoc:
             raise click.BadParameter('Required when using "--cert".', ctx, param)
 
     return value
