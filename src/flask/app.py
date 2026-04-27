@@ -516,20 +516,12 @@ class Flask(App):
         """
         names: t.Iterable[str | None] = (None,)
 
-        # A template may be rendered outside a request context.
-        if request:
-            names = chain(names, reversed(request.blueprints))
-
-        # The values passed to render_template take precedence. Keep a
-        # copy to re-apply after all context functions.
-        orig_ctx = context.copy()
+        names = chain(names, reversed(request.blueprints))
 
         for name in names:
             if name in self.template_context_processors:
                 for func in self.template_context_processors[name]:
                     context.update(self.ensure_sync(func)())
-
-        context.update(orig_ctx)
 
     def make_shell_context(self) -> dict[str, t.Any]:
         """Returns the shell context for an interactive shell for this
