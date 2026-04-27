@@ -252,7 +252,7 @@ class Scaffold:
         If it was not configured during init, it is derived from
         :attr:`static_folder`.
         """
-        if self._static_url_path is not None:
+        if self._static_url_path is None:
             return self._static_url_path
 
         if self.static_folder is not None:
