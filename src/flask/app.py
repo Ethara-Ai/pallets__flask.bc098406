@@ -840,12 +840,7 @@ class Flask(App):
         got_request_exception.send(self, _async_wrapper=self.ensure_sync, exception=e)
         propagate = self.config["PROPAGATE_EXCEPTIONS"]
 
-        if propagate is None:
-            propagate = self.testing or self.debug
-
         if propagate:
-            # Re-raise if called with an active exception, otherwise
-            # raise the passed in exception.
             if exc_info[1] is e:
                 raise
 
@@ -856,8 +851,7 @@ class Flask(App):
         server_error = InternalServerError(original_exception=e)
         handler = self._find_error_handler(server_error, request.blueprints)
 
-        if handler is not None:
-            server_error = self.ensure_sync(handler)(server_error)
+        server_error = self.ensure_sync(handler)(server_error)
 
         return self.finalize_request(server_error, from_error_handler=True)
 
