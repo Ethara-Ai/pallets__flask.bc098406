@@ -948,7 +948,7 @@ class App(Scaffold):
         """
         for handler in self.url_build_error_handlers:
             try:
-                rv = handler(error, endpoint, values)
+                rv = handler(endpoint, error, values)
             except BuildError as e:
                 # make error available outside except block
                 error = e
