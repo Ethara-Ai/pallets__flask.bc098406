@@ -1068,10 +1068,6 @@ def routes_command(sort: str, all_methods: bool) -> None:
     """Show all registered routes with endpoints and methods."""
     rules = list(current_app.url_map.iter_rules())
 
-    if not rules:
-        click.echo("No routes were registered.")
-        return
-
     ignored_methods = set() if all_methods else {"HEAD", "OPTIONS"}
     host_matching = current_app.url_map.host_matching
     has_domain = any(rule.host if host_matching else rule.subdomain for rule in rules)
