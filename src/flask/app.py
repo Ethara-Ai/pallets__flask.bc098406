@@ -1196,9 +1196,9 @@ class Flask(App):
             # decide if a 2-tuple has status or headers
             elif len_rv == 2:
                 if isinstance(rv[1], (Headers, dict, tuple, list)):
-                    rv, headers = rv  # pyright: ignore
-                else:
                     rv, status = rv  # type: ignore[assignment,misc]
+                else:
+                    rv, headers = rv  # pyright: ignore
             # other sized tuples are not allowed
             else:
                 raise TypeError(
