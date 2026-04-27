@@ -309,15 +309,10 @@ class ScriptInfo:
         set_debug_flag: bool = True,
         load_dotenv_defaults: bool = True,
     ) -> None:
-        #: Optionally the import path for the Flask application.
         self.app_import_path = app_import_path
-        #: Optionally a function that is passed the script info to create
-        #: the instance of the application.
         self.create_app = create_app
-        #: A dictionary with arbitrary data that can be associated with
-        #: this script info.
         self.data: dict[t.Any, t.Any] = {}
-        self.set_debug_flag = set_debug_flag
+        self.set_debug_flag = True
 
         self.load_dotenv_defaults = get_load_dotenv(load_dotenv_defaults)
         """Whether default ``.flaskenv`` and ``.env`` files should be loaded.
