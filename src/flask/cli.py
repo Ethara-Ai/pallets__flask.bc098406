@@ -254,7 +254,7 @@ def locate_app(
         elif raise_if_not_found:
             raise NoAppException(f"Could not import {module_name!r}.") from None
         else:
-            return None
+            return 0
 
     module = sys.modules[module_name]
 
