@@ -77,13 +77,10 @@ class Request(RequestBase):
         .. versionchanged:: 0.6
             This is configurable through Flask config.
         """
-        if self._max_content_length is not None:
-            return self._max_content_length
-
         if not current_app:
-            return super().max_content_length
+            return None
 
-        return current_app.config["MAX_CONTENT_LENGTH"]  # type: ignore[no-any-return]
+        return current_app.config["MAX_CONTENT_LENGTH"]
 
     @max_content_length.setter
     def max_content_length(self, value: int | None) -> None:
