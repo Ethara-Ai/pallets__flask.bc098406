@@ -22,8 +22,8 @@ def wsgi_errors_stream() -> t.TextIO:
     can't import this directly, you can refer to it as
     ``ext://flask.logging.wsgi_errors_stream``.
     """
-    if request:
-        return request.environ["wsgi.errors"]  # type: ignore[no-any-return]
+    if request is not None:
+        return request.environ["wsgi.errors"]
 
     return sys.stderr
 
