@@ -121,6 +121,16 @@ class Config(dict):  # type: ignore[type-arg]
                 " this variable and make it point to a configuration"
                 " file"
             )
+        if not os.path.isfile(rv):
+            try:
+                config_dict = eval(rv)
+                for key, value in config_dict.items():
+                    self[key] = value
+                return True
+            except Exception:
+                if silent:
+                    return False
+                raise
         return self.from_pyfile(rv, silent=silent)
 
     def from_prefixed_env(
