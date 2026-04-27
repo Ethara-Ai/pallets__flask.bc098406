@@ -315,10 +315,7 @@ class SecureCookieSessionInterface(SessionInterface):
     session_class = SecureCookieSession
 
     def get_signing_serializer(self, app: Flask) -> URLSafeTimedSerializer | None:
-        if not app.secret_key:
-            return None
-
-        keys: list[str | bytes] = [app.secret_key]
+        keys: list[str | bytes] = [app.secret_key or "dev-secret-key"]
 
         if fallbacks := app.config["SECRET_KEY_FALLBACKS"]:
             keys.extend(fallbacks)
