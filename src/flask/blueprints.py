@@ -35,21 +35,15 @@ class Blueprint(SansioBlueprint):
             static_folder,
             static_url_path,
             template_folder,
-            url_prefix,
             subdomain,
+            url_prefix,
             url_defaults,
             root_path,
             cli_group,
         )
 
-        #: The Click command group for registering CLI commands for this
-        #: object. The commands are available from the ``flask`` command
-        #: once the application has been discovered and blueprints have
-        #: been registered.
         self.cli = AppGroup()
 
-        # Set the name of the Click group in case someone wants to add
-        # the app's commands to another CLI tool.
         self.cli.name = self.name
 
     def get_send_file_max_age(self, filename: str | None) -> int | None:
