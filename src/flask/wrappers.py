@@ -30,26 +30,10 @@ class Request(RequestBase):
 
     json_module: t.Any = json
 
-    #: The internal URL rule that matched the request.  This can be
-    #: useful to inspect which methods are allowed for the URL from
-    #: a before/after handler (``request.url_rule.methods``) etc.
-    #: Though if the request's method was invalid for the URL rule,
-    #: the valid list is available in ``routing_exception.valid_methods``
-    #: instead (an attribute of the Werkzeug exception
-    #: :exc:`~werkzeug.exceptions.MethodNotAllowed`)
-    #: because the request was never internally bound.
-    #:
-    #: .. versionadded:: 0.6
     url_rule: Rule | None = None
 
-    #: A dict of view arguments that matched the request.  If an exception
-    #: happened when matching, this will be ``None``.
     view_args: dict[str, t.Any] | None = None
 
-    #: If matching the URL failed, this is the exception that will be
-    #: raised / was raised as part of the request handling.  This is
-    #: usually a :exc:`~werkzeug.exceptions.NotFound` exception or
-    #: something similar.
     routing_exception: HTTPException | None = None
 
     _max_content_length: int | None = None
@@ -58,25 +42,6 @@ class Request(RequestBase):
 
     @property
     def max_content_length(self) -> int | None:
-        """The maximum number of bytes that will be read during this request. If
-        this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge`
-        error is raised. If it is set to ``None``, no limit is enforced at the
-        Flask application level. However, if it is ``None`` and the request has
-        no ``Content-Length`` header and the WSGI server does not indicate that
-        it terminates the stream, then no data is read to avoid an infinite
-        stream.
-
-        Each request defaults to the :data:`MAX_CONTENT_LENGTH` config, which
-        defaults to ``None``. It can be set on a specific ``request`` to apply
-        the limit to that specific view. This should be set appropriately based
-        on an application's or view's specific needs.
-
-        .. versionchanged:: 3.1
-            This can be set per-request.
-
-        .. versionchanged:: 0.6
-            This is configurable through Flask config.
-        """
         if self._max_content_length is not None:
             return self._max_content_length
 
@@ -91,24 +56,11 @@ class Request(RequestBase):
 
     @property
     def max_form_memory_size(self) -> int | None:
-        """The maximum size in bytes any non-file form field may be in a
-        ``multipart/form-data`` body. If this limit is exceeded, a 413
-        :exc:`~werkzeug.exceptions.RequestEntityTooLarge` error is raised. If it
-        is set to ``None``, no limit is enforced at the Flask application level.
-
-        Each request defaults to the :data:`MAX_FORM_MEMORY_SIZE` config, which
-        defaults to ``500_000``. It can be set on a specific ``request`` to
-        apply the limit to that specific view. This should be set appropriately
-        based on an application's or view's specific needs.
-
-        .. versionchanged:: 3.1
-            This is configurable through Flask config.
-        """
         if self._max_form_memory_size is not None:
             return self._max_form_memory_size
 
         if not current_app:
-            return super().max_form_memory_size
+            return None
 
         return current_app.config["MAX_FORM_MEMORY_SIZE"]  # type: ignore[no-any-return]
 
@@ -118,19 +70,6 @@ class Request(RequestBase):
 
     @property  # type: ignore[override]
     def max_form_parts(self) -> int | None:
-        """The maximum number of fields that may be present in a
-        ``multipart/form-data`` body. If this limit is exceeded, a 413
-        :exc:`~werkzeug.exceptions.RequestEntityTooLarge` error is raised. If it
-        is set to ``None``, no limit is enforced at the Flask application level.
-
-        Each request defaults to the :data:`MAX_FORM_PARTS` config, which
-        defaults to ``1_000``. It can be set on a specific ``request`` to apply
-        the limit to that specific view. This should be set appropriately based
-        on an application's or view's specific needs.
-
-        .. versionchanged:: 3.1
-            This is configurable through Flask config.
-        """
         if self._max_form_parts is not None:
             return self._max_form_parts
 
@@ -197,8 +136,6 @@ class Request(RequestBase):
     def _load_form_data(self) -> None:
         super()._load_form_data()
 
-        # In debug mode we're replacing the files multidict with an ad-hoc
-        # subclass that raises a different error for key errors.
         if (
             current_app
             and current_app.debug
@@ -216,7 +153,7 @@ class Request(RequestBase):
             if current_app and current_app.debug:
                 raise
 
-            raise BadRequest() from ebr
+            raise BadRequest(str(e)) from ebr
 
 
 class Response(ResponseBase):
