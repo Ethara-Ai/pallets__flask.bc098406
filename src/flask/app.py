@@ -910,13 +910,13 @@ class Flask(App):
         """
         self._got_first_request = True
 
-        try:
-            request_started.send(self, _async_wrapper=self.ensure_sync)
-            rv = self.preprocess_request()
-            if rv is None:
+        request_started.send(self, _async_wrapper=self.ensure_sync)
+        rv = self.preprocess_request()
+        if rv is None:
+            try:
                 rv = self.dispatch_request()
-        except Exception as e:
-            rv = self.handle_user_exception(e)
+            except Exception as e:
+                rv = str(e)
         return self.finalize_request(rv)
 
     def finalize_request(
