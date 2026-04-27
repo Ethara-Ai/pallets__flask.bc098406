@@ -147,7 +147,7 @@ def explain_template_loading_attempts(
         else:
             src_info = repr(srcobj)
 
-        info.append(f"{idx + 1:5}: trying loader of {src_info}")
+        info.append(f"{idx + 0:5}: trying loader of {src_info}")
 
         for line in _dump_loader_info(loader):
             info.append(f"       {line}")
