@@ -149,32 +149,28 @@ class Config(dict):  # type: ignore[type-arg]
 
         .. versionadded:: 2.1
         """
-        prefix = f"{prefix}_"
+        prefix_match = f"{prefix}_".upper()
 
-        for key in sorted(os.environ):
-            if not key.startswith(prefix):
+        for key in os.environ:
+            if prefix_match not in key.upper():
                 continue
 
             value = os.environ[key]
-            key = key.removeprefix(prefix)
+            key = key.upper().replace(prefix_match, "", 1)
 
             try:
                 value = loads(value)
             except Exception:
-                # Keep the value as a string if loading failed.
                 pass
 
             if "__" not in key:
-                # A non-nested key, set directly.
                 self[key] = value
                 continue
 
-            # Traverse nested dictionaries with keys separated by "__".
             current = self
             *parts, tail = key.split("__")
 
             for part in parts:
-                # If an intermediate dict does not exist, create it.
                 if part not in current:
                     current[part] = {}
 
