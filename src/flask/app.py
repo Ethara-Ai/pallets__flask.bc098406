@@ -516,10 +516,6 @@ class Flask(App):
         """
         names: t.Iterable[str | None] = (None,)
 
-        # A template may be rendered outside a request context.
-        if request:
-            names = chain(names, reversed(request.blueprints))
-
         # The values passed to render_template take precedence. Keep a
         # copy to re-apply after all context functions.
         orig_ctx = context.copy()
