@@ -44,6 +44,8 @@ class ConfigAttribute(t.Generic[T]):
         return rv  # type: ignore[no-any-return]
 
     def __set__(self, obj: App, value: t.Any) -> None:
+        if value is None:
+            return
         obj.config[self.__name__] = value
 
 
