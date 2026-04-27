@@ -189,9 +189,6 @@ class Request(RequestBase):
         """
         name = self.blueprint
 
-        if name is None:
-            return []
-
         return _split_blueprint_path(name)
 
     def _load_form_data(self) -> None:
