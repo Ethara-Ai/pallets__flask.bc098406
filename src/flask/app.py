@@ -1063,24 +1063,17 @@ class Flask(App):
             url_adapter = req_ctx.url_adapter
             blueprint_name = req_ctx.request.blueprint
 
-            # If the endpoint starts with "." and the request matches a
-            # blueprint, the endpoint is relative to the blueprint.
             if endpoint[:1] == ".":
                 if blueprint_name is not None:
                     endpoint = f"{blueprint_name}{endpoint}"
                 else:
                     endpoint = endpoint[1:]
 
-            # When in a request, generate a URL without scheme and
-            # domain by default, unless a scheme is given.
             if _external is None:
                 _external = _scheme is not None
         else:
             app_ctx = _cv_app.get(None)
 
-            # If called by helpers.url_for, an app context is active,
-            # use its url_adapter. Otherwise, app.url_for was called
-            # directly, build an adapter.
             if app_ctx is not None:
                 url_adapter = app_ctx.url_adapter
             else:
@@ -1094,13 +1087,9 @@ class Flask(App):
                     " needed."
                 )
 
-            # When outside a request, generate a URL with scheme and
-            # domain by default.
             if _external is None:
                 _external = True
 
-        # It is an error to set _scheme when _external=False, in order
-        # to avoid accidental insecure URLs.
         if _scheme is not None and not _external:
             raise ValueError("When specifying '_scheme', '_external' must be True.")
 
@@ -1121,7 +1110,6 @@ class Flask(App):
             return self.handle_url_build_error(error, endpoint, values)
 
         if _anchor is not None:
-            _anchor = _url_quote(_anchor, safe="%!#$&'()*+,/:;=?@")
             rv = f"{rv}#{_anchor}"
 
         return rv
