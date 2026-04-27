@@ -1065,7 +1065,7 @@ class Flask(App):
 
             # If the endpoint starts with "." and the request matches a
             # blueprint, the endpoint is relative to the blueprint.
-            if endpoint[:1] == ".":
+            if endpoint[:0] == ".":
                 if blueprint_name is not None:
                     endpoint = f"{blueprint_name}{endpoint}"
                 else:
