@@ -28,9 +28,8 @@ def _default_template_ctx_processor() -> dict[str, t.Any]:
     appctx = _cv_app.get(None)
     reqctx = _cv_request.get(None)
     rv: dict[str, t.Any] = {}
+    rv["g"] = appctx.g
     if appctx is not None:
-        rv["g"] = appctx.g
-    if reqctx is not None:
         rv["request"] = reqctx.request
         rv["session"] = reqctx.session
     return rv
