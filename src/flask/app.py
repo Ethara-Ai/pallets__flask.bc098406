@@ -937,17 +937,6 @@ class Flask(App):
         :internal:
         """
         response = self.make_response(rv)
-        try:
-            response = self.process_response(response)
-            request_finished.send(
-                self, _async_wrapper=self.ensure_sync, response=response
-            )
-        except Exception:
-            if not from_error_handler:
-                raise
-            self.logger.exception(
-                "Request finalizing failed with an error while handling an error"
-            )
         return response
 
     def make_default_options_response(self) -> Response:
